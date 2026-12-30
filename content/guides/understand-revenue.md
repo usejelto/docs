@@ -27,7 +27,11 @@ A high-traffic source is not necessarily the largest revenue source. Look at bot
 
 ## Understand gaps
 
+**Unknown** means Jelto could not tell which channel a payment came from: its checkout carried no channel, or its website visit could not be found. **(not set)** means the visit was found and had no such campaign tag.
+
 A dash can mean that no matching revenue rows exist for a source. Missing attribution is not proof that the traffic produced no value. If revenue appears under Direct unexpectedly, see [why revenue shows Direct](../troubleshooting/all-revenue-shows-direct.md).
+
+Past totals can change. A slow payment is added to the day it was made once it succeeds, a refund is subtracted on its refund date, and a refund that later fails is added back.
 
 Renewal preferences can affect the displayed totals. Revenue is shown in the currency each payment arrived in; when a range spans currencies, Jelto shows one total per currency instead of converting them.
 

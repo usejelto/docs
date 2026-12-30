@@ -116,6 +116,8 @@ Launch the app after enabling telemetry in your own app. Trigger an export, then
 
 The SDK sends its first batch, the install claim and a heartbeat, about 2 seconds after initialization, and later events about 5 seconds after they are tracked; if the device is offline or Jelto asks it to retry later, it retries with backoff. Jelto stores events within about a second, so **Settings → Installation → Apps** shows **Receiving activity** a few seconds later; choose **Check app activity** to refresh. Release versions support version-adoption reporting; later version changes are reported without creating a new install. Retention requires elapsed time and a mature sample.
 
+You can add, change or remove the app slug in a later release: existing installs keep their identity and are not counted again.
+
 If data is missing, check the product ID, registered app slug, collection permission and network access. Debug payload logging is for local diagnosis only; turn it off before distributing a build. Do not reset the install ID on each launch. See [Understand app usage](../guides/understand-app-usage.md).
 
 ## Lifecycle

@@ -31,6 +31,8 @@ See [history options and reconnecting](connect.md) for the UTC start-date rules
 and how an existing connection preserves its saved scope and history bounds.
 
 The connection works through automatic API synchronization, normally hourly.
+A payment that takes days to settle, such as a bank debit, is checked for up to
+60 days and counted on its original payment date once it succeeds.
 Optionally grant **Webhook Endpoints: Write** on the restricted key: Jelto
 sets up live payment notifications automatically.
 Without that permission, Settings shows **Hourly sync** and setup still completes.
@@ -140,7 +142,8 @@ email fallback above is a separate, short-lived matching flow.
 For hosted Payment Links, add the optional `/jelto.checkout.js` helper to the
 page containing the link. It forwards the available channel automatically and
 preserves an existing unrelated client reference. Use the helper-generated value
-unchanged. Missing channel information remains Unknown in revenue reports.
+unchanged. For a subscription, the link's channel applies to its first payment;
+renewals use the metadata stored on the subscription or invoice. Missing channel information remains Unknown in revenue reports.
 
 ## Reporting and recovery
 
@@ -148,7 +151,8 @@ Revenue includes successful captured payments. The same payment is counted once,
 even when Stripe sends multiple notifications or confirms it later. Paid renewals
 are included according to your reporting settings.
 Successful refunds subtract their actual amount; pending, failed and canceled
-refunds do not. Captured totals include tax after discounts and before fees.
+refunds do not. If a refund fails after it first succeeded, its amount is added
+back. Captured totals include tax after discounts and before fees.
 Invoices paid outside Stripe and balance adjustments without a charge are not
 fabricated as charge revenue.
 

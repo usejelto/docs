@@ -19,7 +19,7 @@ In **Goals**, choose **Unique visitors** or **Completions**. Select a goal row t
 
 **Filter by this goal** focuses the report on the goal. Depending on your access, you can also choose it as the conversion goal, start a funnel draft, or edit its presentation.
 
-Completions count event occurrences, so repeated actions can produce more completions than unique visitors. Use Jelto’s displayed conversion figure instead of dividing rounded numbers yourself.
+Completions count event occurrences, so repeated actions can produce more completions than unique visitors. Use Jelto’s displayed conversion figure instead of dividing rounded numbers yourself. With a page or hostname filter, conversion is the share of visitors who saw that page and completed the goal anywhere on the site, while completions are the goals that fired on that page.
 
 ## Read an existing funnel
 
@@ -28,6 +28,8 @@ Find **Funnels** and choose a definition from the funnel selector. Read its step
 [![Pricing to checkout funnel showing three ordered steps and a callout pointing to its overall 30 percent conversion rate.](../images/09-funnel-results.png)](../images/09-funnel-results.png)
 
 *The overall conversion rate is the share of entering visits that reached the final step. Select the image to view it at full size.*
+
+One page view or event fills only one step, and the steps must happen in the funnel's order.
 
 The **Conversion** figure is the share of entrants that reached the final step. In the website example above, the path moves from `/pricing` to `/checkout`, then to the observed `checkout:completed` goal.
 

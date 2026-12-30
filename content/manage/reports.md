@@ -18,9 +18,13 @@ A weekly report gives you the previous complete week's performance without openi
 Reports run on Monday at 09:00 in the product timezone and summarize the previous Monday–Sunday. Each report has:
 
 - the week's visitors and your key metrics, with comparisons to the week before;
+- goals: up to five from your website and up to five from your app, listed separately, with your main goal first and hidden goals left out;
+- for an app, retention of the latest seven install days that are old enough to measure, with those dates shown;
 - top sources and top countries;
 - for a website, a day-by-hour grid of pageviews with the busiest hour, and the most common browser, operating system and device;
 - AI crawler requests, when server tracking is set up for the product: how often AI assistants requested your pages, which assistants, and which pages. These are requests, not visitors. Without server tracking, the report links its setup instead.
+
+Imported history is included, as on the dashboard. When a number cannot be reported for the week, the email gives the reason instead of showing zero.
 
 This differs from a rolling seven-day report that includes today. Reports pause while the account is not collecting data, for example after a trial ends, so a stopped week never reads as a drop in traffic.
 

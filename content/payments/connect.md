@@ -61,7 +61,7 @@ Connecting Stripe, Lemon Squeezy or Polar enables these goals automatically. No 
 | `trial_converted` | A trial becoming a paid subscription. |
 | `subscription_started` | The start of a paid subscription. |
 | `subscription_upgraded`, `subscription_downgraded` | An increase or decrease in comparable monthly recurring value. |
-| `subscription_renewed` | A successful payment explicitly identified as a renewal. |
+| `subscription_renewed` | A successful payment identified as a renewal. The first charge after a free trial is the subscription's first payment, not a renewal. |
 | `subscription_cancel_scheduled` | Cancellation scheduled for the end of the current period. |
 | `subscription_reactivated` | A scheduled cancellation reversed, or an ended subscription resumed. |
 | `subscription_ended` | The subscription actually ending. |

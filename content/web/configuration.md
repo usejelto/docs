@@ -43,6 +43,8 @@ For hash routes such as `/#/pricing`, add `data-hash` to include the fragment. F
 window.jelto?.('pageview', { u: '/pricing' })
 ```
 
+A change to the query string alone, such as `?tab=2`, is not a new pageview. Call `pageview` yourself if your site treats it as another page.
+
 Do not add a manual pageview on top of automatic collection for the same navigation. Put initial manual calls in a script load or application-ready path, not ahead of the external tracker.
 
 ## Exclude pages and your own test visit

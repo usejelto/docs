@@ -34,6 +34,10 @@ The helper remembers the channel and existing pageview UUID in `sessionStorage` 
 a provider return page does not manufacture Direct attribution. Explicitly
 observed Direct traffic is supported.
 
+Within those 30 minutes a page without campaign parameters keeps the remembered
+channel, and a page with campaign parameters replaces it. Arriving from another
+website without campaign parameters does not replace it.
+
 Set your provider's success URL using its exact placeholder:
 
 | Provider | Success URL parameter |

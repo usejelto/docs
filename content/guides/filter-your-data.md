@@ -28,6 +28,8 @@ Filters help you answer a narrower question, such as “What did traffic from Go
 
 *Check the applied filter above the updated metrics; Clear all restores the full report. Select the image to view it at full size.*
 
+A page or hostname filter keeps everyone who saw that page. A goal's conversion then answers how many of them completed it anywhere on the site, while the goal's count shows only completions on that page. The two numbers can therefore differ.
+
 You can also use a row’s filter action in a breakdown card. Check the chips afterward so you always know what the report includes.
 
 ## Reuse a useful view

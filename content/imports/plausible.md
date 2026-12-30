@@ -31,7 +31,7 @@ In Plausible, export the site's data from its site settings. Use the ZIP contain
 
 ## Verify the result
 
-Select a known historical day and compare a supported metric with the export. Read the dashboard's imported-coverage notes. Keep the source ZIP until you have verified the result.
+Select a known historical day and compare a supported metric with the export. Read the dashboard's imported-coverage notes. Weekly emails, shared dashboards, badges and widgets include imported days too. The API and MCP tools include them only when a request sets `include_imported=true`, and warn when they leave imported days out. Keep the source ZIP until you have verified the result.
 
 Imported counts cannot reconstruct ordered website funnels, raw sessions, custom-goal identities or visitor-level revenue attribution. Do not expect those reports to acquire a historical journey merely because a visitor total was imported.
 

@@ -48,9 +48,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      # The same command a contributor runs: snapshots, content checks, the
-      # build, browser, type and Go tests, then the security scans (npm audit
-      # and govulncheck among them).
+      # The same command a contributor runs: the whole `make check` gate.
       - name: Checks
         run: make check
       - uses: actions/setup-python@v7

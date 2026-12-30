@@ -44,10 +44,6 @@ test('every tracked file outside content/ stays inside the public boundary', asy
   // The scanner and its two tests must spell out the private terms they reject;
   // they are the rule, not prose, and are excluded by name rather than by pattern.
   const scanner = new Set(['public-boundaries.mjs', 'public-boundaries.test.mjs', 'public_boundary_test.go'])
-  // No tolerated literals: the pinned @jelto/ui and font snapshots once cited the
-  // private dashboard and design-system specs in comments; the producer now names
-  // them without a path, so vendored files are held to the same rule as the rest.
-  const allowed = []
   const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean)
   const violations = []
   for (const file of files) {
@@ -59,7 +55,6 @@ test('every tracked file outside content/ stays inside the public boundary', asy
       continue
     }
     if (text.slice(0, 1024).includes('\0')) continue
-    for (const { literal, under } of allowed) if (file.startsWith(under)) text = text.split(literal).join('')
     const found = publicBoundaryViolations(text)
     if (found.length) violations.push(`${file}: ${found.join(', ')}`)
   }

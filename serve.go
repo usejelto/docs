@@ -96,13 +96,13 @@ func navigation(current string) []navGroup {
 	return result
 }
 
-// Only checked-in Markdown is rendered. Raw HTML and unsafe link schemes stay
-// disabled in goldmark; neither templates nor filesystem paths come from users.
 // newRenderer builds the one goldmark instance every guide is rendered with.
 // Raw HTML and unsafe link schemes stay disabled because html.WithUnsafe() is
 // never passed; that is what makes the template.HTML cast of its output safe
 // inside the dashboard's origin. TestMarkdownRendererOmitsRawHTMLAndUnsafeLinks
 // pins it, so adding WithUnsafe() for any reason is a red test.
+// Only checked-in Markdown is rendered; neither templates nor filesystem paths
+// come from users.
 func newRenderer() goldmark.Markdown {
 	return goldmark.New(goldmark.WithExtensions(extension.Table), goldmark.WithParserOptions(parser.WithAutoHeadingID()))
 }
@@ -210,7 +210,7 @@ func NewHandler() http.Handler {
 			}
 			return
 		}
-		// Provider guides historically use extensionless relative links.
+		// Guide addresses are extensionless.
 		// Resolve them to the same checked-in Markdown as their .md siblings.
 		if !strings.HasSuffix(path, ".md") {
 			path += ".md"

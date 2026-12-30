@@ -1,5 +1,5 @@
-// Check public prose, never the private traceability front matter. Keep these
-// rules specific: customer SDK code, server integrations and DNS setup are valid.
+// Check public prose. Keep these rules specific: customer SDK code, server
+// integrations and DNS setup are valid.
 const rules = [
   ['private source path', /\b(?:cmd\/jelto|internal\/[\w-]+|web\/(?:dashboard|snippet)|spec\/[\w.-]+|ops\/runbook|RFC-0001|SPECS\.md|PRD\.md)\b/i],
   ['platform development command', /\b(?:docker\s+exec|go\s+run\s+\.\/cmd\/jelto|make\s+(?:up|fixtures|generate|dashboard|test(?:-\w+)?|dev(?:-\w+)?))\b/i],

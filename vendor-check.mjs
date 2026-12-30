@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Verify this component's vendored snapshots against their own manifests.
 //
-// The repository-boundaries contract (§2): an ordinary build checks the installed
-// snapshot, and does so without reading the producer. This script is
-// deliberately self-contained so it works in a standalone checkout with no
-// dependencies installed; refreshing a pin is a separate, explicit operation.
+// An ordinary build checks the installed snapshot, and does so without reading
+// the producer. This script is deliberately self-contained so it works in a
+// standalone checkout with no dependencies installed; refreshing a pin is a
+// separate, explicit operation.
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'

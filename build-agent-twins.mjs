@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { headingIds } from './heading-ids.mjs'
 import { publicBoundaryViolations } from './public-boundaries.mjs'
 
 const DOCS = dirname(fileURLToPath(import.meta.url))
@@ -40,9 +41,9 @@ function frontMatter(text, file) {
   for (const key of ['title', 'group', 'slug', 'summary']) {
     if (!meta[key] || (Array.isArray(meta[key]) && !meta[key].length)) fail(file, `missing ${key}`)
   }
-  // Traceability lives in the private backend (the backend's traceability spec), so a
-  // public page must validate without it and must not reintroduce it: these keys
-  // cite specifications a reader of this repository cannot open.
+  // Traceability lives in the private backend, so a public page must validate
+  // without it and must not reintroduce it: these keys cite specifications a
+  // reader of this repository cannot open.
   for (const key of ['implements', 'verified']) {
     if (key in meta) fail(file, `${key} is private traceability; it belongs in the backend, not in a public page`)
   }
@@ -85,25 +86,6 @@ for (const file of pageFiles()) {
   if (!pages.has(slug)) fail(slug, 'public page is absent from navigation manifest')
 }
 const home = { slug: 'README', file: join(CONTENT, 'README.md'), body: readFileSync(join(CONTENT, 'README.md'), 'utf8') }
-function anchors(body) {
-  const used = new Set()
-  for (const match of body.replace(/```[\s\S]*?```/g, '').matchAll(/^#{1,6}\s+(.+)$/gm)) {
-    // Goldmark's default heading IDs keep ASCII letters/digits and replace whitespace with dashes.
-    let id = match[1]
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-      .replace(/[`*_]/g, '')
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '')
-      .replace(/\s/g, '-')
-    if (!id) id = 'heading'
-    const base = id
-    let n = 1
-    while (used.has(id)) id = `${base}-${n++}`
-    used.add(id)
-  }
-  return used
-}
 const all = new Map([...pages, ['README', home]])
 function absoluteLinks(body, page) {
   if (/!\[\]\(/.test(body)) fail(page.slug, 'image needs alt text')
@@ -127,14 +109,13 @@ function absoluteLinks(body, page) {
     const slug = path.replace(/\.md$/, '') || 'README'
     const target = all.get(slug)
     if (!target) fail(page.slug, `missing guide ${href}`)
-    else if (parsed.hash && !anchors(target.body).has(decodeURIComponent(parsed.hash.slice(1))) && !(slug === 'README' && groupIDs.has(parsed.hash.slice(1)))) fail(page.slug, `missing heading ${href}`)
+    else if (parsed.hash && !headingIds(target.body).has(decodeURIComponent(parsed.hash.slice(1))) && !(slug === 'README' && groupIDs.has(parsed.hash.slice(1)))) fail(page.slug, `missing heading ${href}`)
     return `](${SITE}/${slug === 'README' ? '' : slug}${parsed.hash})`
   })
 }
 for (const page of all.values()) {
   page.absolute = absoluteLinks(page.body, page)
-  // Titles and summaries appear in navigation/search/agent copies too. Private
-  // implements/verified metadata stays in source front matter and is excluded.
+  // Titles and summaries appear in navigation/search/agent copies too.
   const publicText = [page.meta?.title, page.meta?.summary, page.body].filter(Boolean).join('\n')
   for (const violation of publicBoundaryViolations(publicText)) fail(page.slug, violation)
 }

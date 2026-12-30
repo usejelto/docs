@@ -2,7 +2,7 @@
   "name": "docs-brand",
   "version": "0.1.0",
   "producer": "jelto",
-  "producer_commit": "5ddb18cf06e8aabc75cd65c7d82956021f6ec5d4",
+  "producer_commit": "5920bb7285c42b318845ebd56fb7250d034a8c46",
   "files": {
     "favicon.ico": {
       "source": "brand/exports/png/09-favicon.ico",

@@ -1,6 +1,6 @@
 /* the dashboard specification §13 — design tokens. Normative; this file is the only
  * place a token is defined, and the property name is §13's own name so that
- * tokens.test.ts checks the spec rather than a naming convention.
+ * styles.test.ts checks the spec rather than a naming convention.
  *
  * "Light theme first; dark theme required, same tokens." The dark block below
  * redefines every name the light block declares and declares no others; the

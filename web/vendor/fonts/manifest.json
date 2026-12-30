@@ -2,11 +2,11 @@
   "name": "docs-fonts",
   "version": "0.1.1",
   "producer": "frontend",
-  "producer_commit": "952dedecfe624bf59aa6b29d956c5b5080371ede",
+  "producer_commit": "525dd7f49510c8ecbdd6ca8560ad51486690d7ff",
   "files": {
     "dm-sans-latin.woff2": {
       "source": "src/shared/assets/fonts/dm-sans-latin.woff2",
-      "sha256": "aa530716b0d351866af7dbfa3eee4120fb36f2d071baff8c234185141865c7ff"
+      "sha256": "eef6cd8bff77ade21018b646b0051b39a9b8759721084b9f5695f58fe6fcf9c4"
     },
     "dm-sans.css": {
       "source": "src/shared/assets/fonts/dm-sans.css",

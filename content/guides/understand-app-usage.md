@@ -14,7 +14,7 @@ For a product with app activity, the dashboard includes app metrics and cards. U
 - **Installs** counts install claims received during the period. A reinstall is another install.
 - **Active installs** counts distinct installs that sent activity during the selected range.
 - **% on latest** shows adoption of the latest configured app version.
-- **D7 retention** shows how many eligible installs returned on day seven.
+- **Day 7 retention** shows how many eligible installs returned on day seven.
 
 Select an app metric to explore its trend, just as you would a website metric.
 
@@ -101,7 +101,7 @@ For manual updates, select **Manual**, enter **Latest version**, and save. Use t
 
 For automatic updates:
 
-1. Select **Appcast / update feed**.
+1. Under **Version source**, select **Update feed (appcast)**.
 2. Enter your public HTTPS **Appcast URL** using the release feed for your updater, as listed below.
 3. Save. Jelto checks the feed immediately and shows the published version and last check time.
 
@@ -223,7 +223,7 @@ An onboarding step matches its name regardless of `ok`, `fail` or `skip` status.
 
 Report the `license` install property with your desktop SDK’s install-property setter when the license changes.
 
-The dashboard's **Install distribution** card has **License / OS / App version**
+The dashboard's **Install breakdown** card has **License**, **OS** and **App version**
 tabs and defaults to **All**, showing installations known by your selected end
 date, including those inactive during the range. Each installation counts once under its latest known
 license, OS, or app version by that date. Existing installations, unknown
@@ -245,8 +245,8 @@ Accepted license values are strings matching `^[a-z0-9_.-]{1,24}$`, such as `fre
 
 ## Put retention in context
 
-The **Retention** card offers **D1**, **D7**, and **D30** for explicitly new install cohorts. Existing and unknown installation origins are excluded. A cohort needs time to reach the day being measured; recent installs may not yet qualify. Treat unavailable retention as unavailable, rather than assuming nobody returned.
+The **Retention** card offers **Day 1**, **Day 7**, and **Day 30** for explicitly new install cohorts. Existing and unknown installation origins are excluded. A cohort needs time to reach the day being measured; recent installs may not yet qualify. Treat unavailable retention as unavailable, rather than assuming nobody returned.
 
-**Download to Install** is a period ratio. Downloads and installs counted in the same period can belong to different people, so it is not a person-by-person conversion funnel.
+**Download to install** is a period ratio. Downloads and installs counted in the same period can belong to different people, so it is not a person-by-person conversion funnel.
 
 Need to connect an app first? Choose the appropriate [app setup guide](../sdk/swift.md), such as [Electron](../sdk/electron-forge.md) or [Tauri](../sdk/tauri.md).

@@ -11,7 +11,7 @@ Install the website tracker in the App Router root layout so it runs across your
 
 ## Before you start
 
-If you don't have a Jelto account yet, [create one](https://app.jelto.io/login). Register your production hostname. In **Settings → Installation** or guided setup, choose **Install manually** and select **Next.js** under **Your platform** to copy ready-to-paste `next/script` code for the root layout. This guide uses Next.js App Router; you only edit your own Next.js project.
+If you don't have a Jelto account yet, [create one](https://app.jelto.io/login). Register your production hostname. In setup or **Settings → Installation**, choose **Add it yourself**, then **Next.js** under **What is your website built with?** to copy ready-to-paste `next/script` code for the root layout. This guide uses Next.js App Router; you only edit your own Next.js project.
 
 ## Add the script
 

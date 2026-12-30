@@ -7,7 +7,7 @@ summary: "Copy prompts for traffic analysis, setup checks, funnels and approved 
 
 # MCP usage examples
 
-After [connecting your assistant](setup.md), start with a product and a specific question. The examples below use `prd_acmedemo01` as a placeholder; replace it with an ID returned by `jelto_products_list`. Adjust the sample dates to a period with data in your product.
+After [connecting your assistant](setup.md), start with a product and a specific question. **Settings → AI assistants** has a few questions ready to copy under **Ask your first question**. The examples below use `prd_acmedemo01` as a placeholder; replace it with an ID returned by `jelto_products_list`. Adjust the sample dates to a period with data in your product.
 
 Scope names below apply to OAuth and account tokens. API keys (`jk_…`) have the narrower access described in the [tool reference](tools.md). Your role and the product's available data still apply.
 
@@ -37,7 +37,6 @@ Use `jelto_products_get` for the timezone and `jelto_analytics_query` for each m
   "query": {
     "metric": "visitors",
     "dimension": "source",
-    "surface": "web",
     "from": "2026-09-01",
     "to": "2026-09-07",
     "compare": "previous",
@@ -45,6 +44,8 @@ Use `jelto_products_get` for the timezone and `jelto_analytics_query` for each m
   }
 }
 ```
+
+Leave `surface` out here: `visitors` is always a website metric, and adding it returns `unexpected_surface`. Goal metrics do need it; see [query constraints](tools.md#query-constraints).
 
 Keep the comparison window, filters and units alongside the answer. See [how to read your dashboard](../guides/read-your-dashboard.md) for the same reporting concepts.
 
@@ -66,7 +67,7 @@ Read · `settings:read` with a Member or Owner role.
 Check installation, collection health and onboarding diagnostics for prd_acmedemo01. Separate checks that passed, checks that failed, and checks that could not run. Explain the next action for each issue without changing settings.
 ```
 
-The relevant tools are `jelto_diagnostics_installation`, `jelto_diagnostics_health` and `jelto_diagnostics_onboarding`. If a custom tracking domain is involved, also inspect `jelto_diagnostics_proxy`. A status check does not install the snippet, change DNS or connect a provider. Follow the [no-data guide](../troubleshooting/no-data.md) for those next steps.
+The relevant tools are `jelto_diagnostics_installation`, `jelto_diagnostics_health` and `jelto_diagnostics_onboarding`. If a custom tracking domain is involved, also inspect `jelto_diagnostics_proxy`. A status check does not install the tracking script, change DNS or connect a provider. Follow the [no-data guide](../troubleshooting/no-data.md) for those next steps.
 
 ## Review app usage after a release
 
@@ -181,7 +182,7 @@ Replace the example address with the intended recipient. Use `jelto_team_list` a
 
 ## Preview a new product
 
-Write · account token only, with `products:write` and **All accessible products**.
+Write · account token only, with `products:write` and **All products**.
 
 ```text
 Preview creating a Jelto product named "Acme docs" for docs.example.com, using UTC as its reporting timezone. Show the proposed details and wait for approval before creating it.

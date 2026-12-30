@@ -12,8 +12,8 @@ A weekly report gives you the previous complete week's performance without openi
 ## Enable a report
 
 1. Open **Settings → Email reports** for the product.
-2. Preview the report and check the product, recipient and timezone.
-3. Enable your own report subscription and save.
+2. Turn on **Email me a weekly report**. It is saved right away, and shows when the next report arrives.
+3. Choose **Preview report** and check the product, recipient and timezone.
 
 Reports run on Monday at 09:00 in the product timezone and summarize the previous Monday–Sunday. Each report has:
 
@@ -26,6 +26,6 @@ This differs from a rolling seven-day report that includes today. Reports pause 
 
 ## Stop or troubleshoot delivery
 
-Disable the subscription in settings or use the signed unsubscribe link in a received email. A disabled report stays off until you enable it again. If email is unavailable in the dashboard, contact the Jelto team; users do not configure Jelto's email delivery service.
+Turn off **Email me a weekly report** or use the signed unsubscribe link in a received email. A disabled report stays off until you enable it again. If email is unavailable in the dashboard, contact the Jelto team; users do not configure Jelto's email delivery service.
 
 If an expected email is missing, check the subscription, account email, spam folder and whether the scheduled time has passed in the product timezone. Use the preview to confirm the underlying report is available.

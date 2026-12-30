@@ -11,7 +11,7 @@ Use Jelto's managed tracking domain with Vercel DNS. You need permission to edit
 
 ## Set up the record
 
-1. In Jelto, open **Settings → Installation → Custom tracking domain**, save an unused hostname such as `analytics.example.com`, and copy its CNAME target.
+1. In Jelto, open **Settings → Installation → Custom tracking domain**, save an unused hostname such as `a.example.com`, and copy its CNAME target.
 2. Open your team's **Domains**, choose the domain and add a **CNAME** in its DNS records. Use the chosen subdomain as Name and Jelto's displayed target as Value.
 3. Wait for the change to be visible, then run the DNS/TLS check in Jelto.
 4. Copy the updated installation tag, publish it on your website and [verify traffic](../start/verify.md).

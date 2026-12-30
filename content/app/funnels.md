@@ -18,9 +18,9 @@ Choose event names that represent the outcome you mean. For example, `upgrade_cl
 ## Create the funnel
 
 1. Open **Settings → Events & funnels → Funnels → Add funnel**.
-2. Choose **App** under **Surface** and give the funnel a name.
+2. Choose **App** under **Counted on** and give the funnel a name.
 3. Add 2–8 **Goal** steps using exact event names. Suggestions include app goals and `onboarding:<step>` names that your product has received. Creating a funnel does not send events.
-4. Arrange the steps using the reorder handle or step actions. Add display labels under **Step options** if needed.
+4. Arrange the steps using the reorder handle or step actions. Add a **Step label** if needed.
 5. Review **Funnel preview**, choose **Save**, then **View funnel results**.
 
 App steps always match the event name exactly. They have no page path, hostname or prefix match. Install and heartbeat measurements, such as `installs` and `active_installs`, cannot be steps.
@@ -29,7 +29,7 @@ A product can save up to 20 funnels across both surfaces. Choose the surface whe
 
 ## Example: eqbase onboarding to upgrade
 
-The eqbase app sends these onboarding milestones through `Jelto.onboarding` and sends `upgrade_click` through `Jelto.track`. Choose **App**, name the funnel **Onboarding to upgrade**, and add:
+The eqbase app sends these onboarding milestones through `Jelto.onboarding` and sends `upgrade_click` through `Jelto.track`. Choose **App**, name the funnel “Onboarding to upgrade”, and add:
 
 | Step | Event name | Suggested label |
 |---|---|---|
@@ -71,7 +71,7 @@ Every defined step remains in the report. Counts below five installs return **be
 
 The **Conversion** figure is the share of entering installs that reached the final step in order. For each step, inspect its count, its rate from the first step and its rate from the previous step. See [goal and funnel reports](../guides/explore-goals-and-funnels.md) for the shared report controls.
 
-Filter an app funnel by **App**, **App version**, **Architecture**, **Install age** or **OS**. These filters use the install's values at entry. A later app update does not move its earlier entry to the new version's cohort. A later repeat of step 1 cannot replace the first entry just to satisfy a filter. The step is a breakdown, not a filter.
+App funnels accept filters for the app, app version, architecture, install age (`install_age`) and OS. These filters use the install's values at entry. A later app update does not move its earlier entry to the new version's cohort. A later repeat of step 1 cannot replace the first entry just to satisfy a filter. The step is a breakdown, not a filter.
 
 ## Query through an AI assistant
 

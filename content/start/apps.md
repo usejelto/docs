@@ -2,73 +2,84 @@
 title: "Connect a desktop app"
 group: start
 slug: start/apps
-summary: "Register every operating system you release, choose an SDK, and verify the first app activity."
+summary: "Choose your framework, add the SDK with one prompt or by hand, and check the first app activity."
 ---
 
 # Connect a desktop app
 
-Use an app SDK to measure active installs, versions and custom app events. Adding a website script does not instrument a desktop app.
+An app SDK reports installs, active installs, versions and your own events. A website script does not measure a desktop app.
 
-Already have users? Read [Add Jelto to an app with existing users](existing-app.md)
-for install coverage, the first version baseline and cohort limits after adoption.
+Already have users? Read [Add Jelto to an app with existing users](existing-app.md) before you release.
 
 ## Connect the app
 
-When adding a website, select **This website also has an app** to include **Set up SDK** in the guided setup. You can register the app and copy its SDK prompt there, or skip it and return through Settings later.
+**Where to start**
 
-1. Open your product's **Settings → Installation → Apps**.
-2. Choose **Add app**, then the framework your app is built with. Swift apps run on macOS; for Electron, Tauri or .NET, select every operating system you release. Each operating system becomes its own app, identified by its platform (`macos`, `windows`, `linux`), and one initialization without an app argument serves every build. Set a custom identifier only for a second app on the same operating system, and pass it at initialization.
-3. Choose [Swift](../sdk/swift.md), [Electron Forge](../sdk/electron-forge.md), [Electron Vite](../sdk/electron-vite.md), [Tauri](../sdk/tauri.md), or [.NET](../sdk/dotnet.md).
-4. Initialize once when your app decides telemetry may start, and pass `installOrigin`: `new` for an app that had no users before Jelto; otherwise see [Add Jelto to an app with existing users](existing-app.md) to derive `new`, `existing` or `unknown` from each installation's saved state. Installations initialized without it are recorded as `unknown`, which Retention, Onboarding and license conversion exclude. Keep secret API keys (`jk_…`) out of desktop binaries.
-5. Send custom events for actions you want to measure. Jelto discovers valid event names and property keys on first receipt; no preregistration is needed. See [custom goals](../goals/create-goal.md).
+- **App only:** after you choose **Add app** on the first screen, setup opens **Connect your app**.
+- **Website and app:** choose **Connect your app** under **Next steps**. It is there when you chose **Website and app** or turned on **I also have an app**.
+- **Existing product:** open **Settings → Installation → Apps** and choose **Add app**.
+
+**Add the app**
+
+1. Choose the **Framework / SDK** your app is built with: Swift, Electron, Tauri or .NET.
+2. Under **Operating systems**, select every system you release. Swift apps run on macOS. Each system is listed as its own app, identified by its platform (`macos`, `windows`, `linux`), and all use the same SDK setup.
+3. Choose **Get setup code** or **Add app**, whichever the form shows.
+
+Set a custom **App identifier** only for a second app on the same operating system, and pass it when you start the SDK. The first app has it under **Name and identifier**.
+
+**Add the SDK**
+
+Setup shows the code right away. In Settings, choose **Set up SDK** beside the app. Then [use an AI agent](#set-up-with-ai) or choose **Add it yourself** and follow the guide for [Swift](../sdk/swift.md), [Electron Forge](../sdk/electron-forge.md), [Electron Vite](../sdk/electron-vite.md), [Tauri](../sdk/tauri.md) or [.NET](../sdk/dotnet.md).
+
+- Start the SDK once, when your app decides that analytics is allowed.
+- Pass `installOrigin`: `new` for an app that had no users before Jelto. Otherwise work out `new`, `existing` or `unknown` from each installation's saved state, as described in [Add Jelto to an app with existing users](existing-app.md#classify-the-installation-when-you-initialize).
+- The example you copy from Jelto sends `unknown`, which is safe. Replace it before you release: the first value sent is final, and Retention, Onboarding and license conversion leave `unknown` installs out.
+- Keep secret API keys (`jk_…`) out of desktop binaries.
 
 ## Set up with AI
 
-Open a registered app's **SDK setup** in **Settings → Installation → Apps**.
-Choose **Swift**, **Electron**, **Tauri**, or **.NET**, then select **Copy prompt**
-under **Set up with AI**. Swift is available for macOS apps. Paste the prompt
-into a coding assistant with your app project open.
+1. On the **Use an AI agent** tab, check the **SDK**, then choose **Copy prompt**.
+2. Paste it into Claude Code, Codex, Cursor or another agent with your app's code open.
+3. Review the changes, then build and open your packaged app.
 
-The English prompt includes your public product ID (`prd_8f3kq2m9x1`), registered app identifier,
-tracking endpoint, initialization example and SDK guides. It asks the assistant
-to inspect your project, preserve telemetry choices, initialize once in the right
-startup flow, check builds and explain how to verify app activity. It contains
-no secret API key.
+The prompt is in English. It includes your public product ID (`prd_8f3kq2m9x1`), the app identifier, the tracking endpoint, a start-up example and the SDK guides. It asks the agent to respect your analytics choice, start the SDK once in the right place, run your builds and explain how to verify app activity. It contains no secret API key. **View prompt** shows the full text.
 
-**Packages come from public registries.** The prompt names the published
-package for the selected SDK: the **Jelto** Swift package from GitHub,
-`@jelto/electron` on npm, `@jelto/tauri` on npm with `tauri-plugin-jelto` on
-crates.io, or `Jelto` on NuGet. Your assistant installs the current release with
-your project's package manager. It should report any installation error and the
-checks that could not run, without claiming a failed installation succeeded.
+The prompt names the published package for your SDK: the Jelto Swift package from GitHub, `@jelto/electron` on npm, `@jelto/tauri` on npm with `tauri-plugin-jelto` on crates.io, or `Jelto` on NuGet. The agent installs the current release with your project's package manager. It should report any installation error and the checks it could not run.
 
-**View prompt** shows selectable text for review or manual copying. **Install
-manually** shows the selected SDK's initialization example; use the linked SDK
-guide for package setup. Switching methods keeps your SDK selection. Copying a
-prompt or passing a build does not verify incoming app activity.
+A copied prompt or a passing build does not verify app activity.
 
 ## Verify app activity
 
-Use a separate Jelto product for development tests. The trial includes two product slots for this purpose; use the development product's product ID in development builds. Before choosing Starter, remove the test product and wait for deletion to finish, or choose Growth to keep both. For production, launch each packaged app with telemetry allowed and keep it open long enough to send queued activity. In **Settings → Installation → Apps**, choose **Check app activity**. Each registered app shows its own retained heartbeat receipt and observed version; a receipt from macOS does not verify Windows. A quiet receipt still verifies the SDK but does not claim current activity. No retained heartbeat means unverified, not proof that an app has never reported. Failed checks remain unknown and can be retried.
+1. Open your packaged app with analytics allowed, and keep it open for a few seconds.
+2. In Jelto, choose **Check app activity**. You find it in setup and in **Settings → Installation → Apps**.
+3. Look at that app's state. **Receiving activity** means it works.
 
-The SDK sends its first batch, the install claim and a heartbeat, about 2 seconds after initialization, and later events about 5 seconds after they are tracked; offline sends retry with backoff. Jelto stores events within about a second, so that app's check shows **Receiving app activity** a few seconds later. Do not repeatedly reset an install ID to test counts.
+| State | Meaning |
+| --- | --- |
+| **Receiving activity** | Jelto recently received this app's daily check-in. **Last received** shows the time and version. |
+| **Connected** | The SDK worked before, but there is no recent activity. |
+| **No activity yet** | Jelto holds no check-in from this app. This does not prove that it never reported. |
+| **Status unknown** | The check could not run. Try again. |
 
-Version adoption requires known app versions. Retention needs time and a sufficiently mature sample. Read [Understand app usage](../guides/understand-app-usage.md) before interpreting an empty or unavailable metric.
+Each app is checked on its own: activity from macOS does not verify Windows. The SDK sends its first batch about 2 seconds after it starts, and later events about 5 seconds after they are tracked. Offline sends retry with backoff. Jelto stores events within about a second. Do not reset an install ID again and again to test counts.
+
+Each app also shows which install answers, licenses and published version Jelto has received. If you see `unknown` installs, check how your app answers `installOrigin`. If a paid license is missing, either no paid customer has reported yet or your license value needs a correction; check the saved license before you change it. These checks never rebuild earlier history.
+
+Version adoption needs known app versions, and retention needs time and enough installs. Read [Understand app usage](../guides/understand-app-usage.md) before interpreting an empty metric.
+
+### Test in a separate product
+
+Use a separate Jelto product for development tests, and put its product ID in development builds. The trial includes two products for this purpose. Before choosing Starter, delete the test product and allow at least seven days for deletion to finish, or choose Growth to keep both.
+
+## After the app is connected
+
+Choose **See next steps** or **Open dashboard**. Everything here is optional:
+
+- **Track a goal:** enter an **Event name**, choose your SDK, copy the code and run it after the action succeeds. Build and open the packaged app, do the action once, then choose **Check goal**. App and website events are checked separately. You can do the same in **Settings → Installation → Apps**. Jelto discovers valid event names and property keys on first receipt; no preregistration is needed. See [Create a goal](../goals/create-goal.md).
+- **Set the published version:** see who runs the latest version. See [Configure the published version](../guides/understand-app-usage.md#configure-the-published-version).
+- **Licenses:** if your app has licenses, open **Licenses, versions and when reports fill in** for an example.
+- **Ask an AI assistant:** ask about installs and versions. See [MCP setup](../mcp/setup.md).
 
 ## Website and app together
 
-You can compare website visits, download clicks and app installs in one product. A download-to-install period ratio does not identify which visitor installed your app. See [distribution channels](../distribution/homebrew.md) for what each delivery method can report.
-
-The per-app checks also show retained install classifications, optional license evidence and the published version. Review unknown origins in the host integration. A missing paid match can mean either that paid customers have not reported or that the entitlement mapping needs correction; check the actual saved state before changing it. These checks never reconstruct earlier history.
-
-## Track your first important action
-
-After registering your app, **Track your first important action** appears on the
-Apps page. Choose an event name and SDK, place the call after the action succeeds,
-publish the app, and perform that action with telemetry allowed. **Check goal**
-checks the app event catalog independently of website events. Use the dashboard’s
-Goals card to verify the latest completion. License and published-version steps
-are optional; choose **Skip** in the setup checklist when they don't apply, and
-the step shows **Skipped**.
-
-Product deletion has a seven-day cancellation window. Allow at least seven days for the development product to be deleted before switching to a one-product plan.
+You can compare website visits, download clicks and app installs in one product. A download-to-install ratio does not identify which visitor installed your app. See [distribution channels](../distribution/homebrew.md) for what each delivery method can report.

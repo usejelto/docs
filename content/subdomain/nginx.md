@@ -11,7 +11,7 @@ Use Jelto's managed tracking domain with an nginx-hosted website. You need permi
 
 ## Set up the record
 
-1. In Jelto, open **Settings → Installation → Custom tracking domain**, save an unused hostname such as `analytics.example.com`, and copy its CNAME target.
+1. In Jelto, open **Settings → Installation → Custom tracking domain**, save an unused hostname such as `a.example.com`, and copy its CNAME target.
 2. At your authoritative DNS provider, add a CNAME for the new tracking subdomain pointing to the target displayed in Jelto. Keep the website's existing nginx server block.
 3. Wait for the change to be visible, then run the DNS/TLS check in Jelto.
 4. Copy the updated installation tag, publish it on your website and [verify traffic](../start/verify.md).

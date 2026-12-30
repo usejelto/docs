@@ -11,7 +11,7 @@ Goals show whether an important action happened. Funnels show how website visits
 
 ## Explore a goal
 
-In **Goals**, choose **Unique visitors** or **Completions**. Select a goal row to focus its trend. Open its **three-dot menu** to see the available actions.
+In **Goals**, choose **Unique visitors** or **Completions**. Select a goal row to focus its trend. Open its three-dot menu to see the available actions.
 
 [![Goals card with signup:completed outlined and its real action menu open, including Filter by this goal and Create a funnel.](../images/08-goal-details.png)](../images/08-goal-details.png)
 
@@ -41,6 +41,6 @@ The selected dates define entry at step 1. Later steps count through the last co
 
 Counts under five installs return `below_floor`, including steps with no observed completions. Preserve those states instead of displaying zero or deriving a rate from suppressed counts. The first step's previous-step rate is `not_applicable`.
 
-Use **App**, **App version**, **Architecture**, **Install age** or **OS** to filter the entry cohort. Website source and page filters do not apply to app funnels. The [app funnel guide](../app/funnels.md) includes an onboarding example and explains date selection.
+You can filter the entry cohort by app, app version, architecture, install age (`install_age`) or OS. Website source and page filters do not apply to app funnels. The [app funnel guide](../app/funnels.md) includes an onboarding example and explains date selection.
 
 To create or edit a definition, open **Settings → Events & funnels → Funnels**. Choose [website](../web/funnels.md) or [app](../app/funnels.md) when creating a funnel.

@@ -24,7 +24,7 @@ the page customers return to:
 Replace `YOUR_PRODUCT_ID` with your public product ID (`prd_8f3kq2m9x1`) from **Settings → Installation**.
 The example uses Jelto's standard script host. If you use a custom tracking domain,
 load `/jelto.checkout.js` from that same domain. The return page's domain
-must be in that website's domain list. For a first-party proxy, serve both
+must be in that website's **Allowed hostnames**. For a first-party proxy, serve both
 scripts and the configured payment endpoint through that proxy. Add
 `data-environment="test"` for sandbox payments; live and test matching are separate.
 
@@ -94,7 +94,7 @@ from conversion and funnels. Mixed identity modes can withhold a unique count
 or rate while completions remain available.
 
 Add `payment`, `free_trial` or another automatic goal to a website funnel,
-choose it as the website KPI, or use **Filter by this goal**. Funnel steps must
+choose it as the main metric, or use **Filter by this goal**. Funnel steps must
 occur in order within the existing visit and 24-hour funnel window. No goal
 registration is needed. App payment goals remain completion-only.
 
@@ -143,7 +143,7 @@ remain separate; this feature does not link their identities.
 ## Verify attribution
 
 An accepted tracking request does not confirm that a payment was matched. Open
-**Settings → Revenue** and check **API synchronization**, **Last live receipt**
-and **Attribution verified** separately. Confirm that the payment appears and
+**Settings → Revenue** and check the last sync, **Payment updates**
+and **Channel attribution** separately. **Payment with a channel received** means that attribution works. Confirm that the payment appears and
 that its channel is correct. If the payment appears without a channel, follow
 [Missing revenue attribution](../troubleshooting/all-revenue-shows-direct.md).

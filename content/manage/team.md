@@ -12,8 +12,8 @@ Invite colleagues to a product so they can use its reports with their own accoun
 ## Invite someone
 
 1. As an Owner, open **Settings → Team**.
-2. Enter the colleague's email and choose Member or Viewer.
-3. Send the invitation. The colleague must sign in with the invited email before it expires, normally within seven days.
+2. Choose **Invite member**, enter the colleague's email and choose Member or Viewer.
+3. Choose **Send invitation**. The colleague must sign in with the invited email before it expires, normally within seven days.
 4. Confirm their access in Team after they accept.
 
 | Role | Typical access |

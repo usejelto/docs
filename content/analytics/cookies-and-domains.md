@@ -11,13 +11,13 @@ Jelto's default website script is cookieless. Optional cookie mode, first-touch 
 
 ## Cookie mode
 
-In website setup or **Settings → Installation**, select **Use cookie mode** and review the confirmation. The choice is available with both agent and manual installation. Confirming saves the mode and updates the script and agent prompt; it does not publish changes to your website. Replace the existing script and publish your site. Cookie mode uses `/jelto.cookie.js` in place of `/jelto.js`; never load both for one page.
+In website setup or **Settings → Installation**, turn on **Use cookie mode** and review the confirmation. In setup it is under **Options**. Confirming saves the mode and updates the script and agent prompt; it does not publish changes to your website. Replace the existing script and publish your site. Cookie mode uses `/jelto.cookie.js` in place of `/jelto.js`; never load both for one page.
 
 Use the cookie-mode installation only when it matches your site's privacy and consent choices. Configure your site's consent gate before loading the script where required; enabling cookie mode does not add a consent banner. The first-party `jelto_vid` cookie lasts up to 13 months from creation, without extending on later visits, and is limited to the hostname that sets it. A persistent browser identifier can support new/returning and visit-count reports when the required retained history exists.
 
 **New** means first observed in the retained history during the selected range. **Returning** means previously observed in that history. These are not lifetime identities, and enabling cookie mode cannot recover older uncollected history. Mixed collection modes or incomplete evidence can make a report unavailable.
 
-To switch back, clear **Use cookie mode**, confirm, then replace the installed script with the updated cookieless version and publish. Cookieless tracking counts visitors separately each day and does not read or set visitor cookies. Switching scripts does not delete cookies already in a visitor's browser. First-touch memory and checkout memory keep their own settings.
+To switch back, turn off **Use cookie mode**, confirm, then replace the installed script with the updated cookieless version and publish. Cookieless tracking counts visitors separately each day and does not read or set visitor cookies. Switching scripts does not delete cookies already in a visitor's browser. First-touch memory and checkout memory keep their own settings.
 
 ## First-touch and checkout memory
 

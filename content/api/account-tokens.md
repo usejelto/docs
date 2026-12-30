@@ -52,9 +52,9 @@ Credentials are returned only on the initial successful creation. A matching ret
 
 `tokens:write` can create tokens with no more scope or product access than the caller. `tokens:read` lists the caller and its descendants. A token cannot inspect or revoke an unrelated sibling or broader ancestor. Delegation is limited to eight levels. Creating an API key (`jk_…`) also requires every requested analytics/funnel scope on the account token; it cannot issue payment or crawler intake keys.
 
-Changing a parent's permissions, replacing it or revoking it disables its delegated credentials. **All accessible products** includes future accessible products and is required for `products:write`. OAuth always uses explicit product selection and cannot administer credentials.
+Changing a parent's permissions, replacing it or revoking it disables its delegated credentials. **All products** includes future accessible products and is required for `products:write`. OAuth always uses explicit product selection and cannot administer credentials.
 
-Token editing and replacement, OAuth connection management, billing changes, provider connections, deletion and raw exports use the dashboard. Token create/list/revoke are the only token-management actions exposed through machine access.
+Token editing and replacement, OAuth connection management, billing changes, provider connections, product deletion and raw exports use the dashboard. Token create/list/revoke are the only token-management actions exposed through machine access.
 
 ## Supported REST routes
 
@@ -82,6 +82,7 @@ Only these methods and paths accept account tokens. The [tool reference](../mcp/
 | `jelto_domains_update` | `PUT /api/v1/products/{product}/domains` |
 | `jelto_apps_get` | `GET /api/v1/products/{product}/apps` |
 | `jelto_apps_create` | `POST /api/v1/products/{product}/apps` |
+| `jelto_app_version_update` | `PATCH /api/v1/products/{product}/apps/{app_id}/version` |
 | `jelto_events_get` | `GET /api/v1/products/{product}/events` |
 | `jelto_events_update` | `PUT /api/v1/products/{product}/events` |
 | `jelto_preferences_get` | `GET /api/v1/products/{product}/preferences` |

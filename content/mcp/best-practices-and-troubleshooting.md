@@ -11,7 +11,7 @@ Start with a read-only connection and a small question. Once [setup verification
 
 ## Choose permissions deliberately
 
-Use a separate connection or token for each assistant or automation. Give it a descriptive name and select the products it needs. **All accessible products** includes products you gain access to later; use it only when that broader reach is intended.
+Use a separate connection or token for each assistant or automation. Give it a descriptive name and select the products it needs. **All products** includes products you gain access to later; use it only when that broader reach is intended.
 
 Keep **View products** and **Read analytics** for reporting. Add settings, funnel or team permissions for specific work. Team tools require an Owner even when the token has the correct scope. OAuth cannot grant product creation, account summaries or credential administration.
 
@@ -37,7 +37,7 @@ After a successful change, read the affected resource back. Multi-step workflows
 
 ### The server will not connect
 
-Copy the entire **MCP server URL** from Jelto again, including `/api/mcp`. Select **Streamable HTTP** in your client. Check that the client is allowed to make custom MCP connections and can reach that address.
+Copy the entire MCP server URL again, including `/api/mcp`: `https://app.jelto.io/api/mcp`. Select **Streamable HTTP** in your client. ChatGPT connects from its desktop app, or on chatgpt.com with a Business, Enterprise or Edu plan; its mobile app cannot connect. Check that the client is allowed to make custom MCP connections and can reach that address.
 
 Enable the server and its tools in the current conversation. Reload the client's tool list or start a new session after changing configuration. Opening the endpoint in a normal browser does not perform MCP initialization or authenticate the connection.
 
@@ -55,7 +55,7 @@ For OAuth, let the client refresh its access token. Reconnect if refresh fails o
 
 ### A product is missing or returns 404
 
-Use `jelto_products_list` to check the products available through this credential. Compare them with the selected products in **API / MCP**. A product you cannot access is reported like one that does not exist.
+Use `jelto_products_list` to check the products available through this credential. Compare them with the selected products in **Account settings → API / MCP**. A product you cannot access is reported like one that does not exist.
 
 OAuth and selected-product tokens do not automatically include new products. Reconnect OAuth or edit the token selection to approve additional access. If membership was removed or changed, approving the product again requires a new connection or token; being reinvited does not revive the old grant.
 
@@ -70,7 +70,8 @@ A listed tool can still fail its permission check. For an OAuth scope challenge,
 | Result | What to do |
 | --- | --- |
 | The call returns `preview: true` | Nothing was saved. Review the preview, then let the client send confirmation and a unique retry key if you approve. |
-| `invalid_arguments` or another validation error | Inspect the tool's input schema. Keep the product ID at the top level, query parameters in `query`, and changed fields in `body`. Use the exact allowed values. |
+| `invalid_arguments` or another validation error | Read `problems` and `hint` in the answer: they name the argument and its allowed values. Keep the product ID at the top level, query parameters in `query`, and changed fields in `body`. Use the exact allowed values. |
+| `state_changed` or `state_unverified` | Nothing was saved. The target changed after the preview, or Jelto could not read it again. Preview again, review it, and confirm with a new key. |
 | `invalid_idempotency_key` | Use 8–128 ASCII letters, digits, dots, underscores, colons or hyphens. Generate a unique key for this intended change. |
 | `idempotency_conflict` | The key was already used with different arguments. Inspect the earlier action. Reuse its original arguments for a retry; use a new key only for a separate intended change. |
 | `outcome_unknown` | The change may have completed. Inspect the resource before another attempt. The same key remains blocked; never automatically switch to a new key. |

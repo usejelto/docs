@@ -16,15 +16,15 @@ See which bots visit your website, how their activity changes, and what your tra
 ## Choose a bot category
 
 1. Select **Bot activity**.
-2. Choose **AI answers**, **Indexing**, **Training**, or **Other AI** to explore that category.
+2. Choose **AI answers**, **Search indexing**, **AI training**, or **Other AI** to explore that category.
 
-[![Wide desktop AI traffic and bots card with badge 1 pointing to Bot activity and badge 2 pointing to AI answers, Indexing, Training, and Other AI category tabs.](../images/11-bot-activity.png)](../images/11-bot-activity.png)
+[![Wide desktop AI traffic and bots card with badge 1 pointing to Bot activity and badge 2 pointing to the four category tabs.](../images/11-bot-activity.png)](../images/11-bot-activity.png)
 
-*Choose Bot activity, then select a category to compare its daily activity and crawlers. Select the image to view it at full size.*
+*Choose Bot activity, then select a category to compare its daily activity and crawlers. The tabs have shorter names in this earlier screenshot. Select the image to view it at full size.*
 
 - **AI answers** covers bots classified as fetching content for AI answers.
-- **Indexing** covers bots classified as building search indexes.
-- **Training** covers bots classified as collecting training material.
+- **Search indexing** covers bots classified as building search indexes.
+- **AI training** covers bots classified as collecting training material.
 - **Other AI** covers AI bot activity without a more specific category.
 
 The category badge shows its count for the selected dates. The chart shows activity by day, and the list names the crawlers in that category. In this website-tracking example, the counts are bot pageviews, not unique people or customers.

@@ -16,16 +16,16 @@ Use an Owner or Member account in Jelto and a Google account authorized for the 
 ## Connect the property
 
 1. Open **Settings → Search Console**.
-2. Choose the Google connection action and authorize the read-only Search Console permission.
-3. Return to Jelto. When exactly one authorized property matches your registered hosts, it is selected automatically. Otherwise choose the intended property and connect it.
+2. Choose **Connect Google Search Console** and authorize the read-only Search Console permission.
+3. Return to Jelto. When exactly one authorized property matches your registered hosts, it is selected automatically. Otherwise choose it under **Verified property** and choose **Use this property**.
 4. Wait for the first synchronization, then open **Google search** in the dashboard. Use **Details** for the available query/page list and sync information.
 
 
-[![Wide Search Console settings outlining the actual not-configured state and About search data, with a callout explaining delayed reporting.](../images/22-search-console.png)](../images/22-search-console.png)
+[![Wide Search Console settings outlining About search data, with a callout explaining delayed reporting.](../images/22-search-console.png)](../images/22-search-console.png)
 
-*Search Console reports delayed search data for a verified property. This sandbox has no Google connection.*
+*Search data arrives late. This screenshot is from an earlier version, without a Google connection.*
 
-If the page says the integration is not configured, contact the Jelto team to enable the connection before authorizing your Google account.
+If the page says that Google Search Console isn’t available, contact the Jelto team to enable the connection before authorizing your Google account.
 
 ## Read the results
 
@@ -35,7 +35,7 @@ Google-source revenue is measured separately by Jelto. It is not revenue attribu
 
 ## Change or repair a connection
 
-Use the property-selection controls to select another eligible property. Use **Sync** for another synchronization, or reconnect if authorization has expired. Disconnect removes the connection credentials and its imported Search Console aggregates. Check the consequences before confirming.
+Pick another property under **Verified property**; Jelto then replaces the imported search data. Use **Sync now** for another synchronization, or **Authorize again** if authorization has expired. **Disconnect** removes the connection credentials and its imported Search Console aggregates. Check the consequences before confirming.
 
 If a property is missing, check the selected Google account's access and the registered Jelto host. For a connected property with no observations, review freshness and date coverage before reconnecting repeatedly.
 

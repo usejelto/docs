@@ -21,7 +21,7 @@ Each payment is grouped by the channel label its checkout carried. Revenue is at
 
 ## Compare traffic and revenue
 
-Use **Revenue** above the overview chart to focus on revenue over time. The **Sources** card helps you compare traffic and revenue side by side. **Revenue/visitor** is an aggregate average for the selected range, not the amount spent by each visitor.
+Use **Revenue** above the overview chart to focus on revenue over time. The **Sources** card helps you compare traffic and revenue side by side. **Revenue per visitor** is an aggregate average for the selected range, not the amount spent by each visitor.
 
 A high-traffic source is not necessarily the largest revenue source. Look at both revenue and purchase count before drawing a conclusion from one unusually large purchase.
 

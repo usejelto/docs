@@ -15,21 +15,21 @@ Follow [Connect a desktop app](apps.md) and your SDK's setup guide as usual. Kee
 initialization behind your app's telemetry choice and preserve the SDK's install
 identity across launches and updates.
 
-Select **I’m adding Jelto to an existing product** when you create the product to reveal the adoption guidance. The preference is saved with the product and shared with authorized team members across devices. It changes the guide, not the classification of your installations. Copied SDK examples pass one fixed `installOrigin` value; replace it with the classification derived from each installation's saved state before distributing your build.
+Select **I already have users or payments** when you add the product, or later under **Options** in setup or in **Settings → Installation**. Jelto then shows what to do before the first data arrives. Your team sees this answer too. It does not classify your installations.
+
+The SDK example you copy sends `unknown` for every install, which is safe. Replace it with each installation's own answer before you release your build. Jelto explains how under **Already released? Mark existing installs first**.
 
 ## Prepare current state and verify the rollout
 
 1. Test a clean first launch, an upgrade from a pre-Jelto build, an installation with uncertain history, and telemetry disabled. Use a separate Jelto product for development tests and preserve production analytics identity across upgrades.
 2. After initialization, read and send the current license from your saved entitlement state, including for already-paid users. Continue sending changes afterward. Use `paid` for the default paid-license match, or align your custom license value with `paid_license_value`. Waiting for a future purchase or license change leaves existing customers without this state.
 3. Set the published version separately for every registered app. The first SDK-enabled launch establishes a version baseline; it does not reconstruct an earlier update.
-4. In **Settings → Installation → Apps**, check each app's receipt, install classifications, license evidence, configured paid match, and published versus received version after launching its packaged production build. An unverified registration needs its own check even if another platform works.
+4. Open each packaged production build, then choose **Check app activity** in **Settings → Installation → Apps**. For each app, compare the install answers, licenses and versions Jelto received with what you expect. Check every platform on its own, even if another one works.
 5. Do not replay old onboarding completions, payments or updates as events happening today. Provider payment history is connected separately and retains its provider dates.
 
-App-only products also show a setup checklist for activity, install classification, optional license reporting, and published versions. A retained receipt proves that something arrived for that app; it does not prove correct host logic or complete user coverage. Missing retained evidence is not proof that a signal was never sent.
+A retained receipt proves that something arrived for that app; it does not prove correct host logic or complete user coverage. Missing retained evidence is not proof that a signal was never sent.
 
-Both the AI setup prompt and manual instructions cover current-license bootstrap and subsequent entitlement changes. If your app has no license model, this step is optional.
-
-Each SDK's setup instructions include **Existing licenses, published version and report readiness** with a license example and links to the relevant configuration.
+Both the prompt and the manual steps cover sending the current license and later changes. If your app has no licenses, skip this. The SDK setup includes **Licenses, versions and when reports fill in**, with a license example and a link to the published version.
 
 ## Why the install count starts below your real install base
 
@@ -44,13 +44,13 @@ claims dated within the selected period; reinstalls can add claims, so even
 the cumulative total is not a census of distinct machines or customers. The first
 wave of claims includes existing users, not just newly acquired users.
 
-Jelto adds an automatic **App measurement started** annotation on the day the
-product's first app event is received, displayed in the product's timezone. Use
+The dashboard's App section shows the day **App measurement started**: when the
+product's first app event was received, in the product's timezone. Use
 that boundary on app charts to distinguish the start of measurement from the
 app's original launch. It does not mean every user upgraded that day.
 For products already using Jelto before this boundary was recorded, there may
 not be enough retained history to prove the original boundary, regardless of how
-recently the product was created. Jelto leaves the annotation absent when the
+recently the product was created. Jelto leaves the note out when the
 date is unknown instead of labelling a later check-in as the start of measurement.
 
 ## Why the adopting release has no update event
@@ -88,18 +88,18 @@ counts without a percentage.
 ## Cohorts need time, and the adoption wave needs care
 
 A cohort groups **explicitly new** installations by their claim's event day in
-the product's timezone. Existing installations use the **Predates Jelto** age
-bucket; installations with no host classification use **App age unknown**.
-Neither bucket advances into a numeric age. An installation's missing history
+the product's timezone. Existing installations get no age because they predate
+Jelto, and installations without a classification have an unknown age.
+Neither group advances into a numeric age. An installation's missing history
 cannot be recovered by waiting.
 
 Retention needs the entire return day to close in the product's timezone:
 
 | Reading | Earliest completed result for a cohort starting on day 0 |
 | --- | --- |
-| D1 retention | Start of day 2, after day 1 closes |
-| D7 retention | Start of day 8, after day 7 closes |
-| D30 retention, including a retained-D30 KPI | Start of day 31, after day 30 closes: roughly a month after adoption |
+| Day 1 retention | Start of day 2, after day 1 closes |
+| Day 7 retention | Start of day 8, after day 7 closes |
+| Day 30 retention, including when it is your main metric | Start of day 31, after day 30 closes: roughly a month after adoption |
 
 These are maturity limits, not guarantees of a reportable percentage: sample
 floors still apply. D1 and D7 do not require a month. Today's cohort and later

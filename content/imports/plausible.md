@@ -23,10 +23,10 @@ In Plausible, export the site's data from its site settings. Use the ZIP contain
 
 ## Preview and import
 
-1. Open **Settings → Privacy & data → Imports** in the intended Jelto product.
-2. Choose the Plausible ZIP and confirm that its reporting timezone matches the product timezone shown, then upload it for **Preview**. If it differs, correct the product timezone before importing.
+1. Open **Settings → Privacy & data → Import history** in the intended Jelto product and choose **Import data**.
+2. Choose the **Plausible export ZIP** and confirm that its reporting timezone matches the product timezone shown. Then choose **Preview import**. If it differs, correct the product timezone before importing.
 3. Review dates, report families, row counts, skipped rows and warnings. Check the proposed cutover against the start of Jelto collection to avoid overlapping native and imported reporting.
-4. Start the import only after that preview matches your intended history.
+4. Choose **Start import** only after that preview matches your intended history.
 5. Wait for processing to complete. Uploading alone does not activate the history.
 
 ## Verify the result
@@ -37,6 +37,6 @@ Imported counts cannot reconstruct ordered website funnels, raw sessions, custom
 
 ## Recover or remove
 
-Use **Retry** on a failed job after addressing its reported issue. **Cancel** stops processing; **Remove** deletes that import's contributions. Check the selected job and confirmation before removing history.
+Use **Retry import** on a failed job after addressing its reported issue. **Cancel import** stops processing; **Remove imported history** deletes that import's contributions and keeps the data Jelto collected. Check the selected job and confirmation before removing history.
 
 If the ZIP is rejected, confirm that it came from the site's export settings and contains the supported CSV reports. If totals look duplicated, review cutover and date coverage before attempting another upload. Jelto does not ask for your Plausible account password.

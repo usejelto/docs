@@ -2,7 +2,7 @@
   "name": "shared-ui",
   "version": "1.0.2",
   "producer": "frontend",
-  "producer_commit": "ac2b18f0e95fa07cb2ba96079e1369074a35d0b1",
+  "producer_commit": "0c9d794d633d72cbd08451515d044803da68723b",
   "files": {
     "package.json": {
       "source": "shared-ui.package.json",
@@ -10,7 +10,7 @@
     },
     "styles.css": {
       "source": "src/shared/styles.css",
-      "sha256": "d1dc22f79c3c24be117303681b8fa41afbfa548109f4de41b11a3642303720c8"
+      "sha256": "72590528d730fe5a947daea968b08d0509edca9919971e9baa79d2d8913efd6b"
     },
     "test-setup.ts": {
       "source": "src/test-setup.ts",

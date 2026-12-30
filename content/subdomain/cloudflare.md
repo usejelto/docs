@@ -11,8 +11,8 @@ Use Jelto's managed tracking domain with Cloudflare DNS. You need permission to 
 
 ## Set up the record
 
-1. In Jelto, open **Settings → Installation → Custom tracking domain**, save an unused hostname such as `analytics.example.com`, and copy its CNAME target.
-2. Open the domain in Cloudflare, go to its DNS records and add a **CNAME**. Set the name to your chosen subdomain, for example `analytics`, and the target to the value displayed by Jelto. Choose **DNS only** for this tracking record.
+1. In Jelto, open **Settings → Installation → Custom tracking domain**, save an unused hostname such as `a.example.com`, and copy its CNAME target.
+2. Open the domain in Cloudflare, go to its DNS records and add a **CNAME**. Set the name to your chosen subdomain, for example `a`, and the target to the value displayed by Jelto. Choose **DNS only** for this tracking record.
 3. Wait for the change to be visible, then run the DNS/TLS check in Jelto.
 4. Copy the updated installation tag, publish it on your website and [verify traffic](../start/verify.md).
 

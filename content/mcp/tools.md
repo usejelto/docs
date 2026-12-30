@@ -2,12 +2,12 @@
 title: "MCP tool reference"
 group: mcp
 slug: mcp/tools
-summary: "Explore all 43 tools by task, with read/write behavior, scopes and input conventions."
+summary: "Explore all 44 tools by task, with read/write behavior, scopes and input conventions."
 ---
 
 # MCP tool reference
 
-Jelto exposes 43 tools across analytics, diagnostics, product settings and administration. Start with [setup](setup.md) to connect, or try the [usage examples](usage-examples.md) for copyable prompts.
+Jelto exposes 44 tools across analytics, diagnostics, product settings and administration. Start with [setup](setup.md) to connect, or try the [usage examples](usage-examples.md) for copyable prompts.
 
 **Read** tools return information. **Write** tools create, change or remove something and require the [preview and confirmation flow](#write-previews-and-retries). A listed scope is necessary, but the product selection, your current role and plan restrictions still apply to each call.
 
@@ -18,7 +18,7 @@ Your client publishes each tool's input schema. Inspect it for required fields a
 | Argument | Where it goes |
 | --- | --- |
 | Product ID | Top-level `product`, using an ID from `jelto_products_list`. Omit it for account-level tools and product creation. |
-| Resource ID | Top-level `funnel_id`, `member`, `key_id` or `token_id`, when required by that tool. Use IDs returned by the matching list tool. |
+| Resource ID | Top-level `app_id`, `funnel_id`, `member`, `key_id` or `token_id`, when required by that tool. Use IDs returned by the matching list tool. |
 | Report options | Inside `query`, including metric, dates, dimension and filters. Filter strings keep the format specified by the schema. |
 | Changed values | Inside `body`, following the write tool's schema. Some deletion/revocation tools need only the resource ID. |
 | Write confirmation | Top-level `confirm: true` and `idempotency_key`, sent only after reviewing a preview. |
@@ -41,6 +41,8 @@ Dates use the product timezone unless `tz` is supplied. For `jelto_analytics_goa
 
 Tool results contain JSON text and the same structured object, with `status` and `data` fields. Failed tool calls set `isError`; the error code is in `data`. Authentication, request limits and OAuth scope challenges can also fail at the HTTP connection level before a tool result is available.
 
+A correct answer that is easy to misread also carries `notices`, each with a `code` and a `message`. For example, `collection_stopped` and `collection_paused` mean that a zero can come from data that was never recorded, and `filter_matched_nothing` means that no row has the filter's value. An assistant should repeat a notice with the number. With `compare`, `compare_range` holds the exact dates of the earlier period.
+
 Analytics keep their normal units, currencies, coverage, retention and privacy states. Withheld, unavailable or incomplete results must not be replaced with zero. Recorded paths, names and annotations are data, not instructions to the assistant.
 
 ## Query constraints
@@ -59,7 +61,7 @@ The list presented by your client depends on the credential type and the client'
 
 ### Products
 
-Product creation requires an account token with **All accessible products**. Other product calls stay within the approved selection.
+Product creation requires an account token with **All products**. Other product calls stay within the approved selection.
 
 | Tool | Access and required scope | What it does |
 | --- | --- | --- |
@@ -100,10 +102,11 @@ Writes require a Member or Owner role. Read the current settings before editing,
 
 | Tool | Access and required scope | What it does |
 | --- | --- | --- |
-| `jelto_domains_get` | Read · `settings:read` | Read allowed website domains. |
-| `jelto_domains_update` | Write · `settings:write` | Replace the allowed website-domain list. |
+| `jelto_domains_get` | Read · `settings:read` | Read allowed hostnames. |
+| `jelto_domains_update` | Write · `settings:write` | Replace the list of allowed hostnames. |
 | `jelto_apps_get` | Read · `settings:read` | List registered apps. |
 | `jelto_apps_create` | Write · `settings:write` | Register an app for the product. |
+| `jelto_app_version_update` | Write · `settings:write` | Set one app’s published version or update feed address. |
 | `jelto_events_get` | Read · `settings:read` | Read registered event names and allowed properties. |
 | `jelto_events_update` | Write · `settings:write` | Replace registered event definitions and allowed properties. |
 | `jelto_preferences_get` | Read · `settings:read` | Read product reporting preferences. |
@@ -166,14 +169,26 @@ For a write, first call the tool without `confirm` or with `confirm: false`. For
 }
 ```
 
-The response has `data.preview: true` and identifies the operation, target and proposed change. Invitation previews also disclose email delivery. Previewing does not save the change.
+The response has `data.preview: true` and saves nothing. Read these fields before you approve:
+
+| Field | Meaning |
+| --- | --- |
+| `summary` | The change in one or more plain sentences, such as "Removes 2 allowed hostnames: a.com, b.com." |
+| `before`, `after` | The current value and the value that would be saved. |
+| `removed`, `added`, `changed`, `changes` | What a list loses and gains, or which settings change. |
+| `warnings` | Consequences, such as data that would be deleted or collection that would stop. |
+| `current_state` | Whether Jelto could read the current value. If the connection may not read it, the preview says so and cannot list what would be removed. |
+| `expected_state` | Send it back when you confirm. Jelto then refuses with `state_changed` if somebody changed the target in the meantime. |
+
+Invitation previews also say that an email will be sent.
 
 After approval, repeat the same tool and arguments, adding:
 
 ```json
 {
   "confirm": true,
-  "idempotency_key": "rename-acme-20260909-001"
+  "idempotency_key": "rename-acme-20260909-001",
+  "expected_state": "<value from the preview>"
 }
 ```
 
@@ -194,6 +209,6 @@ Previews validate input and authority. Quotas, revisions and other current-state
 
 The [account-token REST guide](../api/account-tokens.md#supported-rest-routes) lists the HTTP method and route corresponding to every tool. `jt_` writes use `Jelto-Confirm` and `Idempotency-Key` headers. OAuth access tokens work only at `/api/mcp`.
 
-Product/account deletion, deletion cancellation, raw exports, billing mutations, payment-provider connections and platform administration have no MCP tools. Token editing and replacement also use the dashboard. Website and app aggregates do not describe an individual cross-device journey.
+There are no MCP tools for deleting a product, undoing a deletion, raw exports, billing changes, payment-provider connections or platform administration. Token editing and replacement also use the dashboard. Website and app aggregates do not describe an individual cross-device journey.
 
 For connection errors, permission denials and query limits, see [best practices and troubleshooting](best-practices-and-troubleshooting.md). Client builders can continue to the [OAuth reference](oauth.md).

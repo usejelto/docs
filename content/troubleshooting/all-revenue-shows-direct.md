@@ -17,7 +17,7 @@ charges can be imported successfully without a browser attribution record.
 | Unknown revenue attribution | Payment exists but matching checkout metadata/browser claim is missing; verify the current checkout integration |
 | App revenue | A purchase attached to an app install; no website channel is invented |
 | A missing-original refund | Check `refund_of` against the original transaction ID and retention window |
-| Incomplete converted amount | Currency conversion is missing for part of the report; inspect original amounts and rate coverage |
+| One total per currency | Payments arrived in more than one currency. Jelto shows each currency on its own and never converts amounts |
 
 For future checkouts, read `jelto('attribution')` after the tracker loads and
 forward its aggregate cohort plus the first-touch flag through your provider's

@@ -34,7 +34,7 @@ Jelto does not guess duplicates from amounts and dates.
 
 ## Choose your checkout method
 
-After connecting, expand **Set up checkout** and choose the method used by your website. Copy the generated example for your selected provider and environment. The code belongs in your own site's checkout flow.
+After connecting, go to **Set up checkout** and choose the method used by your website. Copy the generated example for your selected provider and environment. The code belongs in your own site's checkout flow.
 
 ### API-created checkout
 
@@ -163,6 +163,6 @@ Primary references: [API authentication and key expiry](https://docs.lemonsqueez
 
 ## Verify the connection
 
-Use the provider's Test environment with a test checkout on your own website. Check payment receipt, history/sync status and channel attribution separately under **Verify revenue & attribution**. Allow a pending payment to settle; repeatedly clicking the connection action does not make it paid.
+Use the provider's Test environment with a test checkout on your own website. Check payment receipt, history/sync status and channel attribution separately as described under **Check a payment**. Allow a pending payment to settle; repeatedly clicking the connection action does not make it paid.
 
 If the account connection is unavailable in Jelto, contact the Jelto team. See [connection troubleshooting](../troubleshooting/integrations.md) and [missing attribution](../troubleshooting/all-revenue-shows-direct.md).

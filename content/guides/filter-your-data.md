@@ -12,17 +12,17 @@ Filters help you answer a narrower question, such as “What did traffic from Go
 ## Add a source filter
 
 1. Select **Filters** beside the date controls.
-2. Keep **Traffic attribute**, choose **source** under **Dimension**, leave **Condition** as **is**, and enter **Google** under **Value**.
+2. Keep **About the visit**, choose **source** under **Filter by**, leave **Condition** as **is**, and enter **Google** under **Value**.
 3. Select **Apply filter**.
 
 [![Open Filters menu with numbered annotations beside Filters, around the source and value controls, and pointing to Apply filter.](../images/03-filter-builder.png)](../images/03-filter-builder.png)
 
-*Open Filters, enter Source is Google, and select Apply filter. Select the image to view it at full size.*
+*Open Filters, enter Source is Google, and select Apply filter. Some labels in this screenshot are from an earlier version. Select the image to view it at full size.*
 
 ## Check the result and reset
 
 4. Check the **Source is Google** chip above the metrics. The report now shows the selected source for the same dates.
-5. Select **Clear all** to return to the unfiltered report. To remove just one condition, select the **×** on its chip.
+5. Select **Clear all** to return to the unfiltered report. To remove just one condition, select the × on its chip.
 
 [![Google-filtered dashboard with badge 4 pointing to the Source is Google chip and badge 5 pointing to Clear all.](../images/04-filter-results.png)](../images/04-filter-results.png)
 

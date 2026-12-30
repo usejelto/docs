@@ -13,7 +13,7 @@ Open a product from **Your products**, or use the product selector at the top of
 
 ## Choose what to explore
 
-Select a metric above the chart to show its trend. **KPI** marks the product’s primary metric. The selected dates and filters apply to the report below.
+Select a metric above the chart to show its trend. **Main metric** marks the number you chose to highlight; [choose another one](../analytics/kpi.md) in Settings. The selected dates and filters apply to the report below.
 
 [![Web Journal dashboard with Visitors highlighted and an arrow from Select a metric pointing to the selected metric tile.](../images/01-dashboard-overview.png)](../images/01-dashboard-overview.png)
 
@@ -29,6 +29,8 @@ The cards you see depend on whether the product has website activity, app activi
 [![Open date range menu with badge 1 pointing to date presets and badge 2 pointing to the Compare selector.](../images/02-date-comparison.png)](../images/02-date-comparison.png)
 
 *Choose a date range, then use Compare to add a comparison period. Select the image to view it at full size.*
+
+With a comparison, the line under each number shows the earlier value, such as **from 275**. Point to it for the exact change. Tables add a **Change** column. Jelto leaves the change out when either period has fewer than 10 visits, installs or payments, because one more or less would swing it.
 
 Use the arrows beside the date button to move between adjacent periods. The date printed above the chart tells you which period you are reading.
 

@@ -10,34 +10,35 @@
 /* Font loading belongs to the consumer. Jelto entry points load the local
  * assets/fonts/dm-sans.css separately; the shared UI snapshot carries no fonts. */
 
-/* §13 v1.46: warm neutrals and a mint accent. Every text value below clears
- * 4.8:1 on both of its backgrounds AND 4.5:1 on its own 8 % badge fill —
- * the dashboard specification §13 records the measured contrast ratios. `rule` is the exempt hairline. */
+/* §13: near-neutral layers and a mint accent, chosen in OKLCH. A layer is told by
+ * lightness: fine white under pure white, near-black under one step more. Every
+ * text value clears 4.8:1 on both of its backgrounds AND 4.5:1 on its own 8 %
+ * badge fill; §13 records the measured ratios. `rule` is the exempt hairline. */
 /* Palette values live once; semantic roles select the theme. */
 /* @tokens:palette */
 :root {
-  --palette-ground-light: #FAF8F5;
-  --palette-surface-light: #FFFEFC;
-  --palette-ink-light: #262522;
-  --palette-muted-light: #726D68;
-  --palette-rule-light: #EAE5DF;
-  --palette-accent-light: #34796B;
-  --palette-web-light: #80695E;
-  --palette-good-light: #437860;
-  --palette-warn-light: #8D6735;
-  --palette-bad-light: #B05149;
-  --palette-on-accent-light: #FFFEFC;
-  --palette-ground-dark: #1F1F1D;
-  --palette-surface-dark: #272724;
-  --palette-ink-dark: #E5E2DE;
-  --palette-muted-dark: #AAA49D;
-  --palette-rule-dark: #31312F;
-  --palette-accent-dark: #58BCA8;
-  --palette-web-dark: #A79388;
-  --palette-good-dark: #5DA484;
-  --palette-warn-dark: #BD8E4E;
-  --palette-bad-dark: #C9847D;
-  --palette-on-accent-dark: #1F1F1D;
+  --palette-ground-light: #FAFAF9;
+  --palette-surface-light: #FFFFFF;
+  --palette-ink-light: #191D1C;
+  --palette-muted-light: #636966;
+  --palette-rule-light: #E4E4E2;
+  --palette-accent-light: #077261;
+  --palette-web-light: #4660B0;
+  --palette-good-light: #187C35;
+  --palette-warn-light: #9A5D00;
+  --palette-bad-light: #AD1C24;
+  --palette-on-accent-light: #FFFFFF;
+  --palette-ground-dark: #0B0C0C;
+  --palette-surface-dark: #121414;
+  --palette-ink-dark: #E3E6E4;
+  --palette-muted-dark: #9DA3A0;
+  --palette-rule-dark: #232625;
+  --palette-accent-dark: #4FD2B9;
+  --palette-web-dark: #8EA4EA;
+  --palette-good-dark: #6FCD7C;
+  --palette-warn-dark: #F1B557;
+  --palette-bad-dark: #F57776;
+  --palette-on-accent-dark: #06120F;
 }
 
 /* @tokens:light */
@@ -92,31 +93,24 @@
   --on-accent: var(--palette-on-accent-dark);
 }
 
-/* the dashboard specification §13, v1.19 — the categorical series palette. Okabe-Ito
- * reordered to lead with the hue nearest `accent`; black and yellow dropped.
+/* the dashboard specification §13 — the categorical series palette. Its own
+ * block and NOT in the light/dark colour set: one declaration per slot, holding
+ * the light and the dark step of one hue.
  *
- * Its own block, and NOT in the light/dark colour set, for two reasons that
- * are both §13's: the six values are THE SAME IN BOTH THEMES (§13 measures
- * each against all four grounds and every one of them is usable on both), and
- * the light/dark equality assertion in tokens.test.ts is about §13's theme
- * colours. A series token declared in the light block and mirrored in the
- * dark one would be two declarations of one decision.
- *
- * Three of the six are below WCAG 1.4.11's 3:1 on the light theme, and §13
- * says darkening them is not the repair — it collapses the hue separation
- * that is the entire point. What makes them legible is mandatory and lives
- * with the components that draw them: a labelled legend, the same band as a
- * row in the card's own list, and a `surface`-coloured hairline between
- * adjacent bands.
+ * The six are found by measuring every pair for colour-blind readers as well as
+ * each colour against its page; measure again before moving one
+ * (styles.test.ts). Colour still never carries a series alone: a labelled
+ * legend, the same band as a row in the card's own list, and a hairline between
+ * adjacent bands live with the components that draw them.
  */
 /* @tokens:series */
 :root {
-  --series-1: #009E73;
-  --series-2: #0072B2;
-  --series-3: #D55E00;
-  --series-4: #56B4E9;
-  --series-5: #CC79A7;
-  --series-6: #E69F00;
+  --series-1: light-dark(#03A470, #4ADDAF);
+  --series-2: light-dark(#648EE4, #3F86E8);
+  --series-3: light-dark(#E46C50, #DE6428);
+  --series-4: light-dark(#006E98, #6FC3FF);
+  --series-5: light-dark(#8F2A5D, #C05CAE);
+  --series-6: light-dark(#936500, #E8AE2E);
 }
 
 /* Not part of §13's colour set, so deliberately a separate block: the
@@ -127,13 +121,11 @@
  * held to no ratio: text on either is `ink`, whose contrast is the surface's.
  *
  * v1.46: three shadows, a third fill and a second motion tier. A card has no
- * border; `--shadow-card`'s first layer is a 1 px ring mixed from `ink` at
- * 6 %, so the ONE declaration is a faint dark line on the light theme and a
- * faint light one on the dark — the shadow is still the same in both themes
- * (nothing here is a colour pair), and the elevation layers are warm-black
- * alphas that are faint on the dark ground and truthful. `--brand` is
- * mint-500, the same hex in both themes: a fill (the hero's area, the
- * sparkline's), never text — 1.58:1 on the light ground is why.
+ * border; `--shadow-card`'s first layer is a 1 px ring of the theme's own ink.
+ * Shadows are light-dark() pairs: near-black swallows anything short of real
+ * black. They read `--palette-ink-*`, so an element that sets its own
+ * `color-scheme` gets the right one. `--brand` is the logo's mint, the same hex
+ * in both themes: a fill, never text.
  *
  * v1.49: `--web-soft`, the fourth fill — the companion bar beneath a row's
  * primary bar (§6, the row) and nothing else. v1.135 draws it as a 3 px line,
@@ -185,16 +177,16 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
-  --shadow-card: 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent), 0 1px 2px -1px rgba(38, 37, 34, 0.05), 0 2px 4px rgba(38, 37, 34, 0.035);
-  --shadow-card-hover: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent), 0 2px 4px rgba(38, 37, 34, 0.04), 0 12px 32px rgba(38, 37, 34, 0.05);
-  --shadow-pop: 0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent), 0 8px 24px rgba(38, 37, 34, 0.08);
-  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --shadow-card: 0 0 0 1px light-dark(color-mix(in srgb, var(--palette-ink-light) 7%, transparent), color-mix(in srgb, var(--palette-ink-dark) 9%, transparent)), 0 1px 2px -1px light-dark(color-mix(in srgb, var(--palette-ink-light) 6%, transparent), rgb(0 0 0 / 0.4)), 0 2px 4px light-dark(color-mix(in srgb, var(--palette-ink-light) 4%, transparent), rgb(0 0 0 / 0.3));
+  --shadow-card-hover: 0 0 0 1px light-dark(color-mix(in srgb, var(--palette-ink-light) 10%, transparent), color-mix(in srgb, var(--palette-ink-dark) 14%, transparent)), 0 2px 4px light-dark(color-mix(in srgb, var(--palette-ink-light) 5%, transparent), rgb(0 0 0 / 0.4)), 0 12px 32px light-dark(color-mix(in srgb, var(--palette-ink-light) 7%, transparent), rgb(0 0 0 / 0.5));
+  --shadow-pop: 0 0 0 1px light-dark(color-mix(in srgb, var(--palette-ink-light) 8%, transparent), color-mix(in srgb, var(--palette-ink-dark) 13%, transparent)), 0 2px 6px light-dark(color-mix(in srgb, var(--palette-ink-light) 5%, transparent), rgb(0 0 0 / 0.4)), 0 12px 32px light-dark(color-mix(in srgb, var(--palette-ink-light) 11%, transparent), rgb(0 0 0 / 0.6));
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
   --hover: color-mix(in srgb, var(--ink) 5%, transparent);
-  --brand: #7FD8C5;
+  --brand: #7FEAD6;
   --web-soft: color-mix(in srgb, var(--web) 45%, transparent);
-  --control-fill: color-mix(in srgb, var(--ink) 3%, var(--surface));
-  --control-fill-hover: color-mix(in srgb, var(--ink) 6%, var(--surface));
-  --control-edge: color-mix(in srgb, var(--ink) 8%, var(--surface));
+  --control-fill: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  --control-fill-hover: color-mix(in srgb, var(--ink) 7%, var(--surface));
+  --control-edge: color-mix(in srgb, var(--ink) 11%, var(--surface));
   --field-indicator: color-mix(in srgb, var(--muted) 82%, var(--surface));
 
   --control-compact: 32px;
@@ -213,8 +205,8 @@
   --layer-menu: 60;
   --layer-tooltip: 70;
   --layer-toast: 80;
-  --shadow-press: inset 0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent);
-  --backdrop: color-mix(in srgb, var(--ink) 40%, transparent);
+  --shadow-press: inset 0 1px 2px light-dark(color-mix(in srgb, var(--palette-ink-light) 12%, transparent), rgb(0 0 0 / 0.45));
+  --backdrop: light-dark(color-mix(in srgb, var(--palette-ink-light) 36%, transparent), rgb(0 0 0 / 0.62));
   --disabled-opacity: 0.5;
   --tracking-tight: -0.025em;
   --tracking-display: -0.035em;
@@ -432,7 +424,7 @@ svg.lucide { stroke-width: 1.5; }
   overflow-wrap: anywhere;
   text-align: center;
   touch-action: manipulation;
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: 0 1px 2px light-dark(color-mix(in srgb, var(--palette-ink-light) 8%, transparent), rgb(0 0 0 / 0.4));
   transition: background-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease);
 }
 @media (hover: hover) { .ui-btn:hover:not(:disabled):not([aria-disabled='true']) { background: var(--control-fill-hover); } }

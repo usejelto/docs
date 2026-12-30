@@ -2,38 +2,50 @@
 title: "Create your first product"
 group: start
 slug: start/quickstart
-summary: "Choose a product, register its website or app, and connect the first data source."
+summary: "Add your website or app, install Jelto, and see the first data arrive."
 ---
 
 # Create your first product
 
-A product is the place where you view analytics for one business or application. It can contain a website, a desktop app, or both. Website visitors and app installs remain separate audiences.
+A product holds the analytics of one business or application. It can contain a website, a desktop app, or both. Website visitors and app installs remain separate audiences.
+
+You need access to the website or app you want to measure: its code, or its site-builder settings. If you don't have a Jelto account yet, [create one](https://app.jelto.io/login).
 
 ## Set up the product
 
-You need access to the website or app you want to measure: your own project's code or site-builder settings. If you don't have a Jelto account yet, [create one](https://app.jelto.io/login).
+Setup has three steps: **Add → Install → Next steps**.
 
-1. Open **All products → New product**; an account with no products opens **New product** directly. The initial form is **Add a website**.
-2. For a website, enter **Website URL** and choose **Create website**. Jelto fills in the website name and your browser's reporting timezone; choose **Edit** to change them first. The URL accepts a full address or hostname; use the main published host. Jelto also registers the matching `www` or non-`www` hostname: entering `example.com` or `www.example.com` allows both. No extra hostname is added for other subdomains (such as `blog.example.com`), IP addresses or localhost.
-3. If you only have a desktop app, choose **I only have an app**, enter the app product name and choose **Create an app product**. Choose **Edit** first to change its reporting timezone. You can add a website later.
-4. Website creation opens the guided **Install tracking** step, followed by optional **First goal** and revenue setup. Select **This website also has an app** to include **Set up SDK**. You can finish later and return through **Finish setup** in the product list.
-5. In **Settings → Installation → Allowed hostnames**, register any other hosts that will send traffic, such as `docs.example.com` or `shop.example.com`. If an existing website lists only one of `example.com` and `www.example.com` and your site serves both, add the other one. For a desktop app, open **Settings → Installation → Apps**, choose its framework and every operating system you release, then initialize the SDK as shown there. App-only creation opens that Apps page directly.
-6. Use **Settings → Overview** to review the product name and reporting timezone before comparing dates.
+1. **Add.** Choose **Add product** in **All products**. An account with no products starts here.
+   - For a website, enter its **Website address**. Under **What are you measuring?** keep **Website**, or choose **Website and app** if you also have a macOS, Windows or Linux app. Then choose **Add website**.
+   - For a desktop app without a website, choose **App only**, enter the **App name** and choose **Add app**. You can add a website later.
+2. **Install.** Give the prompt to your coding agent, or add the code yourself. See [Install website tracking](website.md) or [Connect a desktop app](apps.md).
+3. **Next steps.** When data arrives, choose **Open dashboard**. Goals, revenue and AI assistants are optional, in any order.
 
-## Connect the first source
+You can choose **Finish later** and return through **Finish setup** in the product list.
 
-- [Install website tracking](website.md): copy the product's script into your site.
-- [Connect a desktop app](apps.md): choose the SDK for your app.
-- [Connect revenue](../payments/connect.md): connect the provider after deciding which payments belong to this product.
+### Address, name and timezone
+
+Enter a domain or paste a full address, and use the address where visitors end up. Jelto allows both `example.com` and `www.example.com` whichever one you enter. Other subdomains (such as `blog.example.com`), IP addresses and localhost get no extra address.
+
+The website name comes from your address, and the reporting timezone from your browser. Choose **Edit** to change either one. Days start at midnight in the reporting timezone.
+
+After setup, add other addresses that send traffic, such as `docs.example.com` or `shop.example.com`, in **Settings → Installation → Allowed hostnames**. An older website that lists only one of `example.com` and `www.example.com` needs the other one too if your site serves both. Change the name and timezone in **Settings → Overview**.
 
 ## Check the result
 
-Follow [Verify website tracking](verify.md) or the [per-app activity checks](apps.md#verify-app-activity). Then [read your dashboard](../guides/read-your-dashboard.md). Until the first pageview arrives, its website section reads **No web data yet**, with links to **Add the snippet** and **Check Allowed hostnames**. Empty cards before any data arrives do not mean that you need to create another product.
+Follow [Verify website tracking](verify.md) or [Verify app activity](apps.md#verify-app-activity). Then [read your dashboard](../guides/read-your-dashboard.md).
+
+Until the first pageview arrives, the website section reads **No website data yet**, with links to **Add the tracking script** and **Check Allowed hostnames**. You do not need to create another product.
 
 ## Trial and development products
 
-The 14-day trial includes two products, which share the trial’s usage allowances. Use the second for development: name it something like **My app — Development** and put its product ID (a public value such as `prd_8f3kq2m9x1`) in development builds so test events stay out of production reports. Starter includes one product after the trial. Product deletion has a seven-day cancellation window, so before choosing Starter, delete the development product and allow at least seven days for deletion to finish, or choose Growth to keep both.
+The 14-day trial includes two products, which share the trial’s usage allowances. Use the second for development: name it something like “My app (development)” and put its product ID (a public value such as `prd_8f3kq2m9x1`) in development builds, so test events stay out of production reports.
+
+Starter includes one product after the trial. Product deletion has a seven-day cancellation window, so before choosing Starter, delete the development product and allow at least seven days for deletion to finish, or choose Growth to keep both.
 
 ## Next steps
 
-[Create a goal](../goals/create-goal.md) for an action such as signup, then [build a funnel](../web/funnels.md) to see how website visits reach it. Invite collaborators through [Team](../manage/team.md).
+- [Create a goal](../goals/create-goal.md) for an action such as signup, then [build a funnel](../web/funnels.md) to see how visits reach it.
+- [Connect revenue](../payments/connect.md) after deciding which payments belong to this product.
+- [Connect an AI assistant](../mcp/setup.md) and ask it about your numbers.
+- Invite collaborators through [Team](../manage/team.md).

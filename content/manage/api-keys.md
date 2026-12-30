@@ -28,7 +28,7 @@ Do not put a key in website JavaScript, a distributed desktop app, an iframe emb
 
 ## Rotate or revoke
 
-Create a replacement with the necessary scopes, update the server secret and verify it, then revoke the old key. Existing keys do not automatically acquire new scopes. Review integrations when a team member loses access: their issued keys can be revoked by the role change.
+Create a replacement with the necessary scopes, update the server secret and verify it, then choose **Revoke** next to the old key. Existing keys do not automatically acquire new scopes. Review integrations when a team member loses access: their issued keys can be revoked by the role change.
 
 If a request is unauthorized, check the key's product, scope and revocation state before widening its permissions.
 

@@ -14,7 +14,7 @@ Opening the goal setup guide or saving a funnel definition does not generate tra
 1. Send the event to the correct product. It and its property keys appear in **Settings → Events & funnels → Events** automatically after receipt.
 2. Match its spelling and case exactly in the sender. Check name spelling, reserved names and the limits of 100 custom events and 20 property keys per event.
 3. Perform the action after the tracker or SDK initializes. A guarded browser call made too early can do nothing.
-4. Check **Rejected in the last 7 days** and correct the reported reason.
+4. Read **Rejected in the last 7 days** at the end of the Events page and correct the reported reason.
 5. Open Goals for the correct product, surface and date range. Clear filters and check hidden-goal presentation settings.
 
 For forms, distinguish a button click, a validated browser submission and a server-confirmed result. For visibility, check helper order, the threshold, delay and whether enough of the element can fit in the viewport.
@@ -35,11 +35,11 @@ A hosted checkout may complete without a browser return. In that case a provider
 
 ## Empty or incomplete app funnel
 
-1. Confirm the definition uses **App**. An app event cannot advance a website funnel, even if its name is accepted as a website goal step.
+1. Confirm that the funnel is counted on **App**. An app event cannot advance a website funnel, even if its name is accepted as a website goal step.
 2. Verify receipt of each exact app event name for the same product. Use `onboarding:complete` for the onboarding milestone, including its prefix. A display label is not an event identifier.
 3. Check that the same install sent step 1 followed by the remaining steps. A reinstall has a different install identity. Repeated events cannot replace a missing preceding step; an event sent before that step needs a later occurrence to count.
 4. Select dates containing step 1, and allow the entry day to complete in the reporting timezone. Later steps can occur after the selected end date, but today's activity is outside the reference day.
-5. Clear filters and retry. App funnels accept only **App**, **App version**, **Architecture**, **Install age** and **OS** filters, evaluated at entry.
+5. Clear filters and retry. App funnels accept only filters for the app, app version, architecture, install age and OS, evaluated at entry.
 
 | Result | What to check |
 | --- | --- |

@@ -33,7 +33,7 @@ and how an existing connection preserves its saved scope and history bounds.
 The connection works through automatic API synchronization, normally hourly.
 Optionally grant **Webhook Endpoints: Write** on the restricted key: Jelto
 sets up live payment notifications automatically.
-Without that permission, Settings shows **API sync** and setup still completes.
+Without that permission, Settings shows **Hourly sync** and setup still completes.
 Webhook creation failures also leave API synchronization available.
 
 For advanced manual live delivery, create a Stripe webhook using the URL shown
@@ -47,11 +47,11 @@ in Settings and paste its `whsec_…` signing secret. Subscribe to:
 - `invoice.paid`, `invoice.payment_succeeded`
 
 The webhook belongs to your connection. Saving a signing secret confirms
-configuration. **Last live receipt** confirms actual delivery.
+configuration. **Last received** under **Payment updates** confirms actual delivery.
 
 ## Choose your checkout method
 
-After connecting, expand **Set up checkout** and choose the method used by your website. Copy the generated example for your selected provider and environment. The code belongs in your own site's checkout flow.
+After connecting, go to **Set up checkout** and choose the method used by your website. Copy the generated example for your selected provider and environment. The code belongs in your own site's checkout flow.
 
 ### API-created checkout
 
@@ -152,8 +152,8 @@ refunds do not. Captured totals include tax after discounts and before fees.
 Invoices paid outside Stripe and balance adjustments without a charge are not
 fabricated as charge revenue.
 
-Use **Retry** to continue an interrupted history import or recheck imported
-payments. Disconnecting stops new updates and keeps existing history. Reconnecting
+Use **Try again** to continue an interrupted history import and **Sync payments** to
+recheck imported payments. Disconnecting stops new updates and keeps existing history. Reconnecting
 the same merchant and product selection does not count those payments again.
 
 Dashboard money is shown in the currency Stripe reports for each payment, with
@@ -170,6 +170,6 @@ Primary references: [invoice payment relationships](https://docs.stripe.com/chan
 
 ## Verify the connection
 
-Use the provider's Test environment with a test checkout on your own website. Check payment receipt, history/sync status and channel attribution separately under **Verify revenue & attribution**. Allow a pending payment to settle; repeatedly clicking the connection action does not make it paid.
+Use the provider's Test environment with a test checkout on your own website. Check payment receipt, history/sync status and channel attribution separately as described under **Check a payment**. Allow a pending payment to settle; repeatedly clicking the connection action does not make it paid.
 
 If the account connection is unavailable in Jelto, contact the Jelto team. See [connection troubleshooting](../troubleshooting/integrations.md) and [missing attribution](../troubleshooting/all-revenue-shows-direct.md).

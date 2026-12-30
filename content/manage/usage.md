@@ -50,6 +50,6 @@ overage charge or throttling.
 
 **Pause website collection** stops website events while app and payment intake continue. Keep this separate from changing filters, hiding a goal or changing chart appearance, which do not stop collection.
 
-If collection stopped unexpectedly, check the account subscription state, usage limits, website pause control and [missing-data checklist](../troubleshooting/no-data.md). Subscription changes and deletion can affect retention; read the account's confirmation before applying them.
+If collection stopped unexpectedly, check the account subscription state, usage limits, website pause control and [missing-data checklist](../troubleshooting/no-data.md). A subscription change can affect retention; read its confirmation before applying it.
 
 Product deletion has a seven-day cancellation window. Allow at least seven days for the development product to be deleted before switching to a one-product plan.

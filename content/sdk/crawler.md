@@ -13,13 +13,13 @@ Add optional server tracking to see bots that do not execute your website JavaSc
 
 1. Register your public website hostname in Jelto.
 2. Open **Settings → Traffic & usage → Server crawlers**.
-3. Create a crawler API key (`jk_…`) with only `crawlers:write`. Copy it into your server's secret environment as `JELTO_CRAWLER_KEY`. It is shown once and must never appear in browser code.
+3. Choose **Create a crawler API key**. The key (`jk_…`) has only `crawlers:write`. Copy it into your server's secret environment as `JELTO_CRAWLER_KEY`. It is shown once and must never appear in browser code.
 4. Set `JELTO_API_ORIGIN` to the main Jelto API origin shown for your setup. A custom script/tracking subdomain does not expose the authenticated crawler API.
 
 
-[![Wide Server crawler tracking settings with the enable and save controls outlined and a callout identifying the private API key creation control.](../images/24-crawler-setup.png)](../images/24-crawler-setup.png)
+[![Wide Server crawler tracking settings with the collection controls outlined and a callout identifying the private API key creation control.](../images/24-crawler-setup.png)](../images/24-crawler-setup.png)
 
-*Create a crawlers:write API key, install server tracking, check the connection, then enable collection and wait for real crawler requests.*
+*Create a crawlers:write API key, install server tracking, check the connection, then turn on collection and wait for real crawler requests. This screenshot is from an earlier version.*
 
 ## Add server middleware
 
@@ -60,9 +60,9 @@ const evidence = await crawlers.check('example.com')
 console.log(evidence)
 ```
 
-The hostname must match your registered public host. A successful check validates the connection but creates no crawler traffic. After a successful check, turn on **Enable server crawler collection** and save in **Settings → Traffic & usage → Server crawlers**.
+The hostname must match your registered public host. A successful check validates the connection but creates no crawler traffic. After a successful check, turn on **Collect crawler requests** in **Settings → Traffic & usage → Server crawlers**.
 
-Wait for real eligible crawler requests. Refresh **Connection activity**, then read the server source in [Bot activity](../guides/understand-bot-activity.md). Do not label a synthetic user-agent test as evidence of a real Googlebot visit.
+Wait for real eligible crawler requests. Choose **Refresh connection status** under **Connection activity**, then read the server source in [Bot activity](../guides/understand-bot-activity.md). Do not label a synthetic user-agent test as evidence of a real Googlebot visit.
 
 ## Coverage and reliability
 
@@ -70,4 +70,4 @@ Only eligible GET/HEAD requests are reported. The tracker filters obvious assets
 
 A return value from `trackResponse` only indicates acceptance into the local queue. Flush is best effort; shutdown, queue limits or exhausted retries can lose observations. Do not use this analytics stream as a complete access log.
 
-Crawler usage has its own allowance and billing behavior; see [Crawler usage](../payments/bot-billing.md). To stop collection, disable it and remove the middleware. Manage any data deletion through Privacy & data or the crawler deletion controls.
+Crawler usage has its own allowance and billing behavior; see [Crawler usage](../payments/bot-billing.md). To stop collection, turn off **Collect crawler requests** and remove the middleware. To delete collected requests, choose **Delete server crawler data** on the same page.

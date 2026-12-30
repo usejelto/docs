@@ -56,8 +56,8 @@ programs; ESLint, Prettier and Knip are development dependencies, pinned by
 
 | Target | Tool | What it checks |
 |---|---|---|
-| `make lint` | golangci-lint, ESLint | the standard Go linters and gofmt (`.golangci.yml`); the recommended JavaScript, TypeScript and Svelte rules (`eslint.config.js`), no warnings |
-| `make format-check` | Prettier | formatting, Svelte included: no semicolons, single quotes, 600 columns, JSON at 80 (`.prettierrc.json`, the settings that changed the fewest existing lines); `.prettierignore` names what it leaves alone; `npx prettier --write .` applies it |
+| `make lint` | golangci-lint, ESLint | the standard Go linters and gofmt (`.golangci.yml`); the recommended JavaScript, TypeScript and React Hooks rules (`eslint.config.js`), no warnings |
+| `make format-check` | Prettier | formatting: no semicolons, single quotes, 600 columns, TSX at 200, JSON at 80 (`.prettierrc.json`, the settings that changed the fewest existing lines); `.prettierignore` names what it leaves alone; `npx prettier --write .` applies it |
 | `make deadcode` | Knip | files nothing imports, unused exports and dependencies, undeclared dependencies (`knip.config.ts`; `web/vendor/` is left to its producer) |
 | `make secrets` | gitleaks | the whole Git history for credentials |
 | `make workflow-audit` | actionlint, zizmor | workflow syntax, script injection, permissions and pinning |
@@ -75,18 +75,14 @@ place it applies, with the reason beside it:
 - OSV-Scanner: an `[[IgnoredVulns]]` entry in `osv-scanner.toml` with a
   `reason` and an `ignoreUntil` date;
 - golangci-lint: `//nolint:<linter> // <reason>` at the end of the line;
-- ESLint: `// eslint-disable-next-line <rule> -- <reason>` above the line, or
-  `<!-- eslint-disable-next-line <rule> -- <reason> -->` in Svelte markup (an
-  `eslint-disable`/`eslint-enable` pair around one element that Prettier
-  spreads over several lines);
+- ESLint: `// eslint-disable-next-line <rule> -- <reason>` above the line;
 - Knip: an entry or `ignoreDependencies` line in `knip.config.ts` with the
   reason above it, or `/** @public */` on an export something outside the
   import graph uses;
 - opengrep: `// nosemgrep: <rule-id> -- <reason>` at the end of the finding's
   first line;
-- Prettier: `// prettier-ignore` (`<!-- prettier-ignore -->` in Svelte markup)
-  above the one statement or element it must leave as written, with the
-  reason beside it.
+- Prettier: `// prettier-ignore` above the one statement or element it must
+  leave as written, with the reason beside it.
 
 Never disable a rule, a file or a directory wholesale, and never relax a
 threshold to make a check pass.

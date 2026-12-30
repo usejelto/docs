@@ -1,4 +1,4 @@
-// styles.css's motion tokens for JavaScript: Svelte transitions, WAAPI and
+// styles.css's motion tokens for JavaScript: Motion, WAAPI and
 // libraries take numbers and easing strings, not CSS custom properties.
 // Import-free so the marketing bundle can share it. styles.test.ts keeps the
 // two in step.

@@ -1,7 +1,6 @@
-import { get, writable } from 'svelte/store'
 import type { StatusTone } from './types'
 
-export interface ToastOptions {
+interface ToastOptions {
   tone?: StatusTone
   /** Milliseconds of visible reading time. Zero keeps the toast until dismissed. */
   duration?: number
@@ -17,12 +16,17 @@ export interface ToastNotice {
 }
 
 /** One queue per application; isolated queues are useful for previews and tests. */
-export function createToastQueue() {
-  const notices = writable<ToastNotice[]>([])
+function createToastQueue() {
+  let notices: readonly ToastNotice[] = []
+  const listeners = new Set<() => void>()
+  function set(next: readonly ToastNotice[]) {
+    notices = next
+    for (const listener of [...listeners]) listener()
+  }
   let sequence = 0
   function show(message: string, { tone = 'neutral', duration = tone === 'danger' || tone === 'warning' ? 0 : 5000 }: ToastOptions = {}) {
     if (!message.trim()) return undefined
-    const existing = get(notices).find((notice) => notice.message === message && notice.tone === tone)
+    const existing = notices.find((notice) => notice.message === message && notice.tone === tone)
     const id = existing?.id ?? ++sequence
     const notice: ToastNotice = {
       id,
@@ -32,19 +36,22 @@ export function createToastQueue() {
       revision: (existing?.revision ?? 0) + 1,
       returnFocus: existing?.returnFocus ?? (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement ? document.activeElement : null),
     }
-    notices.update((items) => (existing ? items.map((item) => (item.id === id ? notice : item)) : [...items, notice]))
+    set(existing ? notices.map((item) => (item.id === id ? notice : item)) : [...notices, notice])
     return id
   }
   return {
-    subscribe: notices.subscribe,
+    current: () => notices,
+    subscribe(listener: () => void) {
+      listeners.add(listener)
+      return () => void listeners.delete(listener)
+    },
     show,
     success: (message: string, options: Omit<ToastOptions, 'tone'> = {}) => show(message, { ...options, tone: 'success' }),
-    dismiss: (id: number) => notices.update((items) => items.filter((item) => item.id !== id)),
-    clear: () => notices.set([]),
+    dismiss: (id: number) => set(notices.filter((item) => item.id !== id)),
+    clear: () => set([]),
   }
 }
 
-export type ToastQueue = ReturnType<typeof createToastQueue>
 export const toast = createToastQueue()
 
 /** Timers only exist while a notice is rendered, so queued notices never expire. */

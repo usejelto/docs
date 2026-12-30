@@ -37,7 +37,7 @@ vendor-check:
 	node vendor-check.mjs
 
 # golangci-lint (.golangci.yml) over the Go module, under the GOFLAGS exported
-# above, then ESLint's recommended JavaScript, TypeScript and Svelte rules
+# above, then ESLint's recommended JavaScript, TypeScript and React Hooks rules
 # (eslint.config.js) over web/, the tests and the scripts.
 lint: node_modules golangci
 	npx --no-install eslint --max-warnings 0 .

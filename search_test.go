@@ -94,8 +94,8 @@ func TestSearchIndexContainsOnlyPublicSectionsWithWorkingAnchors(t *testing.T) {
 	}
 }
 
-// Search.svelte keys its result rows by URL, and Svelte throws on a duplicate
-// key, so no two sections may share one.
+// SearchDialog.tsx keys its result rows by URL, and React may drop or repeat a row on
+// a duplicate key, so no two sections may share one.
 func TestSearchIndexURLsAreUnique(t *testing.T) {
 	w := httptest.NewRecorder()
 	NewHandler().ServeHTTP(w, httptest.NewRequest("GET", "/docs/search-index.json", nil))

@@ -1,6 +1,6 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import Search from './Search.svelte'
+import { SearchDialog } from './SearchDialog'
 
 beforeEach(() => {
   vi.stubGlobal('HTMLDialogElement', HTMLDialogElement)
@@ -22,7 +22,7 @@ const data = [{ title: 'Install tracking', category: 'Get started', heading: 'Ve
 test('loads on open, searches body text locally, navigates with arrows and restores focus', async () => {
   const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => data })
   vi.stubGlobal('fetch', fetch)
-  render(Search)
+  render(<SearchDialog />)
   expect(fetch).not.toHaveBeenCalled()
   const button = screen.getByRole('button', { name: /Search docs/ })
   button.focus()
@@ -47,7 +47,7 @@ test('failed index fetch waits for an explicit retry and reports no results', as
     .mockRejectedValueOnce(new Error('Offline'))
     .mockResolvedValue({ ok: true, json: async () => data })
   vi.stubGlobal('fetch', fetch)
-  render(Search)
+  render(<SearchDialog />)
   await fireEvent.keyDown(window, { key: 'k', metaKey: true })
   await fireEvent.click(await screen.findByRole('button', { name: 'Try again' }))
   const input = screen.getByRole('combobox')

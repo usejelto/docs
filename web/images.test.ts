@@ -1,10 +1,10 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/svelte'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { enhanceImages } from './images'
 
 let dispose: ReturnType<typeof enhanceImages> | undefined
-afterEach(async () => {
-  await dispose?.()
+afterEach(() => {
+  dispose?.()
   document.body.innerHTML = ''
   vi.restoreAllMocks()
 })

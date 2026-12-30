@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
-import { svelte } from '@sveltejs/vite-plugin-svelte'
+import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [
-    svelte(),
+    react(),
     {
       name: 'docs-embed-assets',
       generateBundle() {
@@ -27,17 +27,18 @@ export default defineConfig({
       },
     },
   ],
-  resolve: { conditions: ['browser'], dedupe: ['svelte'] },
+  // web/vendor/ui is linked into node_modules; both sides must share one React.
+  resolve: { dedupe: ['react', 'react-dom'] },
   base: '/docs/',
   build: {
     outDir: 'dist',
     emptyOutDir: true,
     assetsInlineLimit: 0,
     manifest: 'manifest.json',
-    rollupOptions: { input: fileURLToPath(new URL('./web/main.ts', import.meta.url)) },
+    rollupOptions: { input: fileURLToPath(new URL('./web/main.tsx', import.meta.url)) },
   },
   test: {
-    include: ['web/**/*.test.ts'],
+    include: ['web/**/*.test.{ts,tsx}'],
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./web/test-setup.ts'],

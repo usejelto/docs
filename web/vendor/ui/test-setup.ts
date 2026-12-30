@@ -3,43 +3,17 @@ import { afterAll } from 'vitest'
 
 const finishCleanup = globalThis.setTimeout
 afterAll(async () => {
-  // Bits UI releases its final body lock on a 24 ms timer after unmount.
+  // Menus and dialogs release the page's scroll lock on a timer after unmount.
   if (typeof document !== 'undefined') await new Promise((resolve) => finishCleanup(resolve, 32))
 })
 
-// ---------------------------------------------------------------------------
-// The two browser APIs jsdom does not implement and the hero chart needs.
-//
-// the dashboard specification §4's hero is LayerChart (§13 v1.48). Two things about it
-// reach APIs jsdom lacks — measured, not assumed:
-//
-//   typeof window.matchMedia: undefined
-//   typeof ResizeObserver:    undefined
-//
-// `svelte/motion`, which LayerChart imports, constructs its
-// `prefersReducedMotion` MediaQuery at MODULE LOAD through `window.matchMedia`
-// — so without it the whole module graph fails to import, and every test in
-// any file that reaches HeroChart.svelte (Dashboard.test.ts and App.test.ts
-// included) errors before its first assertion. The stub answers "no match",
-// which under jsdom is as true as any answer. LayerChart's <Chart> sizes
-// itself with Svelte's `bind:clientWidth`, and Svelte 5 implements that
-// binding on a ResizeObserver it constructs on first use; the stub observes
-// nothing and never fires. Svelte also reads `clientWidth` directly on mount,
-// and jsdom's answer is 0, which is the truthful width of an element that has
-// no layout: every test that asserts on the chart asserts on its MARKUP, never
-// on a measured size.
-//
-// (Through v1.47 the chart was uPlot on a canvas, and this file also stubbed
-// Path2D and a 2D context for it. The SVG chart needs neither, nothing else in
-// src/ does, and they are gone.)
-//
-// TEST-ENVIRONMENT gaps, not product behaviour: a real browser has both.
-// Nothing in src/ may branch on them.
-// ---------------------------------------------------------------------------
+// Browser APIs jsdom lacks, each with the truthful answer for a page without
+// layout: no media query matches, nothing is resized or scrolled. Application
+// code never branches on them.
 
 const noop = (): void => {}
 
-// Bits UI scrolls the highlighted select option into view during keyboard
+// The menus scroll the highlighted select option into view during keyboard
 // navigation. jsdom has no layout or scrolling; real-browser QA covers it.
 if (typeof Element !== 'undefined' && typeof Element.prototype.scrollIntoView !== 'function') {
   Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, value: noop })
@@ -91,10 +65,9 @@ if (typeof (globalThis as { ResizeObserver?: unknown }).ResizeObserver !== 'func
   Object.defineProperty(globalThis, 'ResizeObserver', { configurable: true, value: ResizeObserverStub })
 }
 
-// Svelte's transition runtime uses Element.animate(). jsdom has no Web
-// Animations API, so finish both its delay animation and its generated
-// keyframes on the next microtask. Product code still runs the real browser
-// implementation; this only lets tests observe the settled DOM.
+// Motion uses Element.animate(). jsdom has no Web
+// Animations API, so every animation finishes on the next microtask and tests
+// observe the settled DOM.
 if (typeof Element !== 'undefined' && typeof Element.prototype.animate !== 'function') {
   class AnimationStub extends EventTarget {
     finished = Promise.resolve()
@@ -132,9 +105,7 @@ if (typeof Element !== 'undefined' && typeof Element.prototype.animate !== 'func
   })
 }
 
-// Torph cancels in-flight Web Animations through getAnimations() before an
-// interrupt or teardown. jsdom implements neither half of that API, so its
-// empty animation list is the truthful counterpart to the animate() stub.
+// The counterpart of the animate() stub: nothing is left running.
 if (typeof Element !== 'undefined' && typeof Element.prototype.getAnimations !== 'function') {
   Object.defineProperty(Element.prototype, 'getAnimations', {
     configurable: true,

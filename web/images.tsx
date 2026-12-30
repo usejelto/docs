@@ -1,9 +1,10 @@
-import { mount, unmount } from 'svelte'
-import ImagePreview from '@jelto/ui/ImagePreview.svelte'
+import type { Root } from 'react-dom/client'
+import { ImagePreview } from '@jelto/ui/ImagePreview'
+import { mount } from './mount'
 
 // Keep the original linked PNG and caption intact until enhancement succeeds.
 export function enhanceImages() {
-  const previews: ReturnType<typeof mount>[] = []
+  const previews: Root[] = []
   for (const paragraph of document.querySelectorAll<HTMLParagraphElement>('.docs-prose > p')) {
     if (paragraph.children.length !== 1 || paragraph.textContent?.trim()) continue
     const link = paragraph.firstElementChild
@@ -14,15 +15,14 @@ export function enhanceImages() {
     const caption = next?.matches('p') && next.children.length === 1 && next.firstElementChild?.matches('em') && !next.firstElementChild.children.length ? next : null
     const target = document.createElement('div')
     paragraph.before(target)
-    try {
-      previews.push(mount(ImagePreview, { target, props: { src: link.href, thumbnailSrc: image.src, alt: image.alt, caption: caption?.textContent?.trim() ?? '' } }))
+    const preview = mount(target, <ImagePreview src={link.href} thumbnailSrc={image.src} alt={image.alt} caption={caption?.textContent?.trim()} />)
+    if (preview) {
+      previews.push(preview)
       paragraph.remove()
       caption?.remove()
-    } catch {
-      target.remove()
-    }
+    } else target.remove()
   }
-  return async () => {
-    await Promise.all(previews.map((preview) => unmount(preview)))
+  return () => {
+    for (const preview of previews) preview.unmount()
   }
 }

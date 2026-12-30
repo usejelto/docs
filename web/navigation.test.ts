@@ -1,4 +1,4 @@
-import { waitFor } from '@testing-library/svelte'
+import { waitFor } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { rememberNavigationGroups, revealDirectoryTarget } from './navigation'
 

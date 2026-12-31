@@ -1,5 +1,5 @@
 module jelto.io/jelto/docs
 
-go 1.26.11
+go 1.26.12
 
 require github.com/yuin/goldmark v1.8.6
